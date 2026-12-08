@@ -1,0 +1,3 @@
+-- Jalankan migration utama terlebih dahulu.
+-- Username admin awal dibuat oleh: go run ./cmd/seed
+-- Tabel sesi admin dipakai untuk autentikasi cookie HttpOnly.

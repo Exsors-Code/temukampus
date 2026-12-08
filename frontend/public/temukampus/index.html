@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#C8102E" />
+  <title>TemuKampus – Lost & Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <style>
+    :root {
+      --tk-crimson: #C8102E;
+      --tk-crimson-dark: #9e0b23;
+      --tk-crimson-soft: rgba(200, 16, 46, 0.09);
+      --tk-surface: #ffffff;
+      --tk-bg: #f6f7fb;
+      --tk-border: #e5e7eb;
+      --tk-text: #111827;
+      --tk-muted: #6b7280;
+      --tk-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --tk-shadow-hover: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+    }
+    [data-theme="dark"] {
+      --tk-surface: #1d1f24;
+      --tk-bg: #131418;
+      --tk-border: #2c2f37;
+      --tk-text: #f3f4f6;
+      --tk-muted: #9ca3af;
+      --tk-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+      --tk-shadow-hover: 0 18px 38px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+      background: var(--tk-bg);
+      color: var(--tk-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Wordmark & Studio Badge */
+    .tk-wordmark {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      color: var(--tk-crimson);
+      letter-spacing: -0.5px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .tk-studio-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #fde8ec, #fbd5dc);
+      color: var(--tk-crimson);
+      border: 1px solid #f7c2cc;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    [data-theme="dark"] .tk-studio-pill {
+      background: rgba(200, 16, 46, 0.22);
+      border-color: rgba(200, 16, 46, 0.45);
+      color: #ff8598;
+    }
+
+    /* Frosted Glass Navbar */
+    .main-navbar {
+      background: rgba(255, 255, 255, 0.86) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--tk-border);
+    }
+    [data-theme="dark"] .main-navbar {
+      background: rgba(29, 31, 36, 0.86) !important;
+    }
+
+    /* Hero Banner Aesthetic */
+    .tk-hero-modern {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 44px 32px;
+      background: linear-gradient(135deg, #8f0b20 0%, #C8102E 52%, #e0314b 100%);
+      color: #ffffff;
+      box-shadow: 0 20px 40px -15px rgba(200, 16, 46, 0.38);
+      margin-bottom: 24px;
+    }
+    .tk-hero-modern::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('bg-campus.webp') center/cover no-repeat;
+      opacity: 0.16;
+      mix-blend-mode: luminosity;
+      pointer-events: none;
+    }
+    .tk-hero-modern::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .tk-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+    }
+    .tk-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .tk-hero-modern h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.6px;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+    .tk-hero-modern p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+    .tk-hero-search {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 6px 6px 6px 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      gap: 10px;
+    }
+    .tk-hero-search input {
+      border: none !important;
+      background: transparent !important;
+      color: #111827 !important;
+      flex: 1;
+      font-size: 14.5px;
+      outline: none;
+      min-width: 0;
+    }
+    .tk-hero-search button {
+      background: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      height: 40px;
+      padding: 0 20px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .tk-hero-search button:hover {
+      background: #C8102E;
+      transform: scale(1.02);
+    }
+
+    /* Quick Action & Campus Pulse Strip */
+    .tk-pulse-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tk-pulse-card {
+      background: var(--tk-surface);
+      border: 1px solid var(--tk-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--tk-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tk-pulse-card strong {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--tk-crimson);
+    }
+    .tk-pulse-card span {
+      font-size: 12px;
+      color: var(--tk-muted);
+      font-weight: 500;
+    }
+
+    /* Elevated Item Cards */
+    .item-card {
+      background: var(--tk-surface) !important;
+      border: 1px solid var(--tk-border) !important;
+      border-radius: 18px !important;
+      overflow: hidden;
+      box-shadow: var(--tk-shadow) !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
+    }
+    .item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--tk-shadow-hover) !important;
+      border-color: rgba(200, 16, 46, 0.35) !important;
+    }
+    .item-card .photo {
+      position: relative;
+      overflow: hidden;
+    }
+    .item-card .photo img {
+      transition: transform 0.35s ease;
+    }
+    .item-card:hover .photo img {
+      transform: scale(1.05);
+    }
+    .tk-card-float-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 2-Step Login Card */
+    .tk-auth-wrap {
+      max-width: 430px;
+      margin: 28px auto 48px;
+      background: var(--tk-surface);
+      border: 1px solid var(--tk-border);
+      border-radius: 24px;
+      padding: 36px 32px 32px;
+      box-shadow: var(--tk-shadow-hover);
+    }
+    .tk-auth-head { text-align: center; margin-bottom: 24px; }
+    .tk-auth-head h2 { font-size: 24px; font-weight: 700; margin: 14px 0 6px; }
+    .tk-auth-head p { font-size: 14px; color: var(--tk-muted); margin: 0; }
+    .tk-account-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--tk-border);
+      background: var(--tk-bg);
+      color: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: border-color 0.15s ease;
+    }
+    .tk-account-chip:hover { border-color: var(--tk-crimson); }
+    .tk-chip-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #C8102E, #9e0b23);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+    }
+    .tk-auth-input {
+      width: 100%;
+      height: 50px;
+      border-radius: 12px;
+      border: 1.5px solid var(--tk-border);
+      background: transparent;
+      padding: 0 16px;
+      font-size: 15px;
+      color: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tk-auth-input:focus {
+      border-color: var(--tk-crimson);
+      box-shadow: 0 0 0 4px var(--tk-crimson-soft);
+    }
+    .tk-auth-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 26px;
+      gap: 12px;
+    }
+    .tk-link-btn {
+      background: none;
+      border: none;
+      color: var(--tk-crimson);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 8px 4px;
+      text-decoration: none;
+    }
+    .tk-link-btn:hover { text-decoration: underline; }
+    .tk-next-btn {
+      background: linear-gradient(135deg, #C8102E, #a80d26);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      height: 42px;
+      padding: 0 26px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(200, 16, 46, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .tk-next-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .tk-next-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* =========================================================
+       TEMUKAMPUS STUDIO (YOUTUBE STUDIO FLOW + AESTHETIC UI)
+       ========================================================= */
+    body.is-studio-mode .top-bar,
+    body.is-studio-mode .main-navbar,
+    body.is-studio-mode .bottom-nav { display: none !important; }
+    body.is-studio-mode main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+
+    .tk-studio { min-height: 100vh; background: var(--tk-bg); color: var(--tk-text); }
+    .tk-st-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--tk-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      gap: 16px;
+    }
+    [data-theme="dark"] .tk-st-header { background: rgba(29, 31, 36, 0.88); }
+    .tk-st-left { display: flex; align-items: center; gap: 12px; }
+    .tk-st-burger {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: inherit;
+    }
+    .tk-st-burger:hover { background: var(--tk-crimson-soft); }
+
+    .tk-st-search { flex: 1; max-width: 520px; position: relative; }
+    .tk-st-search input {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--tk-border);
+      background: var(--tk-bg);
+      padding: 0 16px 0 42px;
+      font-size: 13.5px;
+      color: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tk-st-search input:focus {
+      background: var(--tk-surface);
+      border-color: var(--tk-crimson);
+      box-shadow: 0 0 0 3px var(--tk-crimson-soft);
+    }
+    .tk-st-search svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--tk-muted);
+    }
+
+    .tk-st-right { display: flex; align-items: center; gap: 10px; position: relative; }
+    .tk-st-pill {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--tk-border);
+      background: var(--tk-surface);
+      color: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+    .tk-st-pill:hover { border-color: var(--tk-crimson); }
+    .tk-st-avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #f7c2cc;
+      background: linear-gradient(135deg, #C8102E, #8f0b20);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .tk-account-menu {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      width: 265px;
+      background: var(--tk-surface);
+      border: 1px solid var(--tk-border);
+      border-radius: 16px;
+      box-shadow: var(--tk-shadow-hover);
+      padding: 8px 0;
+      z-index: 60;
+      display: none;
+    }
+    .tk-account-menu.open { display: block; }
+    .tk-am-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px 12px;
+      border-bottom: 1px solid var(--tk-border);
+    }
+    .tk-am-item {
+      width: 100%;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+    }
+    .tk-am-item:hover { background: var(--tk-crimson-soft); }
+
+    .tk-st-body { display: flex; min-height: calc(100vh - 64px); }
+    .tk-st-sidebar {
+      width: 248px;
+      flex-shrink: 0;
+      background: var(--tk-surface);
+      border-right: 1px solid var(--tk-border);
+      display: flex;
+      flex-direction: column;
+      padding: 22px 14px;
+    }
+    .tk-st-profile { text-align: center; padding: 4px 8px 20px; }
+    .tk-st-avatar-lg {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #C8102E 0%, #8f0b20 100%);
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 10px 24px rgba(200, 16, 46, 0.28);
+    }
+    .tk-st-nav {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      margin-bottom: 4px;
+      transition: background 0.15s ease;
+    }
+    .tk-st-nav-label { display: inline-flex; align-items: center; gap: 12px; }
+    .tk-st-nav:hover { background: rgba(0,0,0,0.04); }
+    .tk-st-nav.active {
+      background: var(--tk-crimson-soft);
+      color: var(--tk-crimson);
+      font-weight: 700;
+    }
+    .tk-nav-badge {
+      background: var(--tk-crimson);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tk-st-nav svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .tk-st-sep { height: 1px; background: var(--tk-border); margin: 12px 0; }
+
+    .tk-st-main { flex: 1; padding: 26px 30px 48px; overflow-x: auto; }
+    .tk-st-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .tk-st-head h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; margin: 0; }
+
+    .tk-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .tk-grid-3 { grid-template-columns: 1fr; }
+      .tk-st-sidebar { width: 210px; }
+    }
+    @media (max-width: 768px) {
+      .tk-st-sidebar { display: none; }
+      .tk-st-sidebar.open { display: flex; position: fixed; z-index: 50; top: 64px; bottom: 0; left: 0; }
+      .tk-pulse-grid { grid-template-columns: 1fr; }
+    }
+
+    .tk-card {
+      background: var(--tk-surface);
+      border: 1px solid var(--tk-border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--tk-shadow);
+    }
+    .tk-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tk-big-num {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 4px 0 14px;
+      color: var(--tk-crimson);
+    }
+    .tk-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--tk-border);
+    }
+    .tk-metric-row:last-of-type { border-bottom: none; }
+
+    /* Progress Bar Analitik */
+    .tk-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--tk-bg);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .tk-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #C8102E, #f59e0b);
+    }
+
+    .tk-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #C8102E, #a80d26);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(200, 16, 46, 0.22);
+    }
+    .tk-btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--tk-bg);
+      color: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--tk-border);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .tk-btn-soft:hover { border-color: var(--tk-crimson); }
+
+    .tk-chip-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tk-filter-chip {
+      height: 34px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--tk-border);
+      background: var(--tk-surface);
+      color: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tk-filter-chip.active {
+      background: var(--tk-crimson);
+      border-color: var(--tk-crimson);
+      color: #ffffff;
+    }
+
+    .tk-table-wrap {
+      background: var(--tk-surface);
+      border: 1px solid var(--tk-border);
+      border-radius: 18px;
+      overflow-x: auto;
+      box-shadow: var(--tk-shadow);
+    }
+    .tk-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .tk-table th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--tk-muted);
+      border-bottom: 1px solid var(--tk-border);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .tk-table td { padding: 14px 16px; border-bottom: 1px solid var(--tk-border); vertical-align: middle; }
+    .tk-table tr:last-child td { border-bottom: none; }
+    .tk-table tbody tr:hover { background: var(--tk-crimson-soft); }
+    .tk-item-cell { display: flex; align-items: center; gap: 12px; min-width: 240px; }
+    .tk-thumb { width: 74px; height: 50px; border-radius: 10px; object-fit: cover; background: #eee; flex-shrink: 0; }
+
+    /* =========================================================
+       GOOGLE-STYLE SEARCH & PAGINATION (TemuuuuuKampus >)
+       ========================================================= */
+    .g-search-bar {
+      display: flex;
+      align-items: center;
+      background: var(--tk-surface);
+      border: 1px solid var(--tk-border);
+      border-radius: 999px;
+      padding: 6px 8px 6px 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      gap: 10px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .g-search-bar:focus-within {
+      border-color: var(--tk-crimson);
+      box-shadow: 0 6px 22px rgba(200, 16, 46, 0.12);
+    }
+    .g-search-bar input {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      flex: 1;
+      font-size: 15px;
+      padding: 6px 4px;
+      outline: none;
+    }
+    .g-related-box { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--tk-border); }
+    .g-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin-top: 12px; }
+    @media (max-width: 600px) { .g-related-grid { grid-template-columns: 1fr; } }
+    .g-related-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--tk-surface);
+      color: inherit;
+      border: 1px solid var(--tk-border);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .g-related-pill:hover { border-color: var(--tk-crimson); transform: translateY(-1px); }
+
+    .g-pagination { margin: 36px auto 16px; display: flex; flex-direction: column; align-items: center; user-select: none; }
+    .g-wordmark-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+    .g-col { display: inline-flex; flex-direction: column; align-items: center; min-width: 22px; }
+    .g-page-link {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tk-crimson);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      margin-top: 2px;
+    }
+    .g-page-link:hover { text-decoration: underline; }
+    .g-page-link.active { color: var(--tk-text); font-weight: 800; cursor: default; text-decoration: none; }
+    .tk-red { color: #C8102E; }
+    .tk-amber { color: #d97706; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast"></div>
+  <script src="js/app.js?v=5"></script>
+</body>
+</html>
