@@ -1,12 +1,12 @@
 /* =========================================================
    TemuKampus – Lost & Found Kampus
-   Unified Base Portal + In-Place Admin/Petugas Elevation Modal
+   Admin Portal + Public Lost & Found Board
    ========================================================= */
 
 const translations = {
   id: {
-    navHome: 'Beranda', navLost: 'Hilang', navFound: 'Ditemukan', navAccount: 'Akun',
-    navReport: 'Laporkan Barang', navDashboard: 'Akun Saya', navLogin: 'Masuk', navRegister: 'Daftar', navLogout: 'Keluar',
+    navHome: 'Beranda', navLost: 'Hilang', navFound: 'Ditemukan', navAccount: 'Dashboard',
+    navReport: 'Laporkan Barang', navDashboard: 'Dashboard Admin', navLogin: 'Masuk Admin', navLogout: 'Keluar',
     themeLight: 'Mode terang', themeDark: 'Mode gelap',
     heroTitle: 'Kehilangan sesuatu?<br>Temukan di kampus.',
     heroSub: 'Cari, laporkan, dan temukan kembali barangmu dengan mudah.',
@@ -22,8 +22,8 @@ const translations = {
     lblDesc: 'Deskripsi ciri-ciri barang', lblLocationField: 'Lokasi', btnSubmitReport: 'Kirim Laporan'
   },
   en: {
-    navHome: 'Home', navLost: 'Lost', navFound: 'Found', navAccount: 'Account',
-    navReport: 'Report Item', navDashboard: 'My Account', navLogin: 'Login', navRegister: 'Register', navLogout: 'Logout',
+    navHome: 'Home', navLost: 'Lost', navFound: 'Found', navAccount: 'Dashboard',
+    navReport: 'Report Item', navDashboard: 'Admin Dashboard', navLogin: 'Admin Login', navLogout: 'Logout',
     themeLight: 'Light mode', themeDark: 'Dark mode',
     heroTitle: 'Lost something?<br>Find it on campus.',
     heroSub: 'Search, report, and recover your items easily.',
@@ -72,16 +72,12 @@ const I = {
   found: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-  key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-  unlock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
-  img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
-  alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
   out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
   globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
@@ -89,17 +85,184 @@ const I = {
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13z"/></svg>',
   grid: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
   list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
-  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   checkCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>',
-  switchUser: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>'
+  box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
 };
 
-// Inject style pendukung untuk dropdown akun & modal verifikasi admin di tempat
 function injectUnifiedStyles() {
   if (document.getElementById('tk-unified-style')) return;
   const st = document.createElement('style');
   st.id = 'tk-unified-style';
   st.textContent = `
+    .desktop-menu a:not(.btn-nav-cta) {
+      background: transparent !important;
+      border-radius: 8px;
+      padding: 8px 12px;
+      transition: color .15s ease, background .15s ease;
+    }
+    .desktop-menu a:not(.btn-nav-cta):hover {
+      background: rgba(200, 16, 46, 0.06) !important;
+      color: #C8102E !important;
+    }
+    .desktop-menu a:not(.btn-nav-cta).active {
+      color: #C8102E !important;
+      font-weight: 700;
+    }
+
+    body.is-auth-page main {
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 32px 16px 56px !important;
+      min-height: calc(100vh - 112px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(200, 16, 46, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(200, 16, 46, 0.07), transparent 40%),
+        var(--bg, #f4f6f9) !important;
+      box-shadow: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    .tk-auth-split {
+      width: 100%;
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: var(--card, #ffffff);
+      color: var(--text, #111827);
+      border: 1px solid var(--border, #e5e7eb);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.10);
+    }
+    .tk-auth-aside {
+      background: linear-gradient(145deg, #C8102E 0%, #89091e 100%);
+      color: #ffffff;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .tk-auth-aside-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .tk-auth-aside-badge svg { width: 14px; height: 14px; }
+    .tk-auth-aside h3 {
+      margin: 14px 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+    .tk-auth-aside p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .tk-auth-perks {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      font-size: 13px;
+    }
+    .tk-auth-perk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.10);
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+    .tk-auth-perk svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .tk-auth-main {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 780px) {
+      .tk-auth-split { grid-template-columns: 1fr; max-width: 440px; }
+      .tk-auth-aside { padding: 24px 22px; }
+      .tk-auth-perks { display: none; }
+      .tk-auth-main { padding: 28px 22px; }
+    }
+
+    .tk-auth-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .tk-auth-head h2 {
+      margin: 10px 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .tk-auth-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--tk-muted, #6b7280);
+    }
+    .tk-auth-notice {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .tk-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #C8102E;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .15s ease, transform .1s ease;
+    }
+    .tk-btn-primary:hover { background: #a50d26; }
+    .tk-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .tk-btn-primary svg { width: 16px; height: 16px; }
+    .tk-btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg, #f3f4f6);
+      color: var(--text, #111827);
+      border: 1px solid var(--border, #e5e7eb);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .tk-btn-soft:hover { border-color: #C8102E; color: #C8102E; }
+
     .tk-pub-avatar-wrap { position: relative; display: inline-flex; align-items: center; }
     .tk-pub-avatar-btn {
       width: 36px; height: 36px; border-radius: 50%; border: 2px solid #C8102E;
@@ -116,6 +279,29 @@ function injectUnifiedStyles() {
       display: none; flex-direction: column; gap: 2px;
     }
     .tk-pub-dropdown.open { display: flex; }
+    .tk-am-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px; border-bottom: 1px solid var(--border, #e5e7eb); margin-bottom: 4px;
+    }
+    .tk-am-item {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      padding: 10px 12px; border: none; background: transparent;
+      color: var(--text, #111827); font-size: 13.5px; font-weight: 600;
+      border-radius: 10px; text-decoration: none; text-align: left; cursor: pointer;
+    }
+    .tk-am-item:hover { background: var(--bg, #f3f4f6); }
+    .tk-am-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .tk-portal-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .tk-portal-grid { grid-template-columns: 1fr; }
+    }
+
     .tk-role-pill {
       display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
       font-size: 11px; font-weight: 700; letter-spacing: .2px;
@@ -123,32 +309,15 @@ function injectUnifiedStyles() {
     .tk-role-student { background: #eff6ff; color: #1d4ed8; }
     .tk-role-petugas { background: #fef3c7; color: #b45309; }
     .tk-role-admin { background: #fee2e2; color: #b91c1c; }
-    .tk-st-section-lbl {
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px;
-      color: var(--tk-muted, #6b7280); padding: 10px 16px 4px;
+    .tk-pickup-pill {
+      margin-top: 6px; font-family: monospace; font-weight: 800; font-size: 12.5px;
+      color: #C8102E; background: #fef2f2; border: 1px solid #fecaca;
+      padding: 3px 8px; border-radius: 6px; display: inline-block;
     }
-    .tk-otp-box {
-      background: #fef2f2; border: 1px dashed #C8102E; border-radius: 12px;
-      padding: 12px 14px; margin-top: 12px; font-size: 13px; color: #7f1d1d;
+    .tk-secret-box {
+      margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 12px;
     }
-    .tk-otp-code {
-      font-family: monospace; font-size: 20px; font-weight: 800; letter-spacing: 4px;
-      color: #C8102E; display: inline-block; margin-top: 4px;
-    }
-    .tk-lock-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 20px; height: 20px; border-radius: 999px;
-      background: rgba(200,16,46,.1); color: #C8102E; flex-shrink: 0;
-    }
-    .tk-lock-badge svg { width: 12px; height: 12px; }
-    .tk-elevate-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      border: 1px solid #C8102E; background: #fff5f5; color: #C8102E;
-      cursor: pointer; transition: all .15s ease;
-    }
-    .tk-elevate-pill:hover { background: #C8102E; color: #fff; }
-    .tk-elevate-pill svg { width: 14px; height: 14px; }
     .tk-modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, .55);
       backdrop-filter: blur(3px); z-index: 2000;
@@ -156,9 +325,10 @@ function injectUnifiedStyles() {
       animation: tkFadeIn .15s ease;
     }
     .tk-modal-card {
-      width: 100%; max-width: 410px; background: var(--card, #fff); color: var(--text, #111827);
+      width: 100%; max-width: 440px; background: var(--card, #fff); color: var(--text, #111827);
       border: 1px solid var(--border, #e5e7eb); border-radius: 20px;
       box-shadow: 0 24px 48px rgba(0,0,0,.24); padding: 24px;
+      max-height: 90vh; overflow-y: auto;
     }
     @keyframes tkFadeIn { from { opacity: 0; } to { opacity: 1; } }
   `;
@@ -181,9 +351,7 @@ function toggleTheme() {
 
 const KEY = {
   session: 'tk_session',
-  token: 'tk_token',
-  prevSession: 'tk_prev_session',
-  prevToken: 'tk_prev_token'
+  token: 'tk_token'
 };
 
 const authHeaders = (extra = {}) => {
@@ -198,14 +366,14 @@ let categories = [];
 let locations = [];
 let reports = [];
 let claims = [];
+let handoversList = [];
 let usersList = [];
 let session = (() => { try { return JSON.parse(localStorage.getItem(KEY.session)); } catch { return null; } })();
-let prevSession = (() => { try { return JSON.parse(localStorage.getItem(KEY.prevSession)); } catch { return null; } })();
 
 let accountTab = 'overview';
 let adminTypeFilter = 'all';
 let accountSearch = '';
-let adminClaimIdx = 0;
+let postLoginRedirect = '';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -229,23 +397,35 @@ const roleBadge = r => {
 
 const accountRoute = () => !session ? '#/login' : '#/account';
 
+function clearLocalSession() {
+  session = null;
+  claims = [];
+  handoversList = [];
+  usersList = [];
+  accountTab = 'overview';
+  localStorage.removeItem(KEY.session);
+  localStorage.removeItem(KEY.token);
+}
+
 async function syncDatabase() {
   try {
+    const isStaffOrAdmin = session?.role === 'petugas' || session?.role === 'admin';
     const reqs = [
-      fetch('/api/v1/categories'),
-      fetch('/api/v1/locations'),
-      fetch('/api/v1/reports'),
-      fetch('/api/v1/claims')
+      fetch('/api/v1/categories', { headers: authHeaders(), credentials: 'include' }),
+      fetch('/api/v1/locations', { headers: authHeaders(), credentials: 'include' }),
+      fetch('/api/v1/reports', { headers: authHeaders(), credentials: 'include' }),
+      session ? fetch('/api/v1/claims', { headers: authHeaders(), credentials: 'include' }) : Promise.resolve(null),
+      isStaffOrAdmin ? fetch('/api/v1/staff/handovers', { headers: authHeaders(), credentials: 'include' }) : Promise.resolve(null),
+      session?.role === 'admin' ? fetch('/api/v1/admin/users', { headers: authHeaders(), credentials: 'include' }) : Promise.resolve(null)
     ];
-    if (session?.role === 'admin') {
-      reqs.push(fetch('/api/v1/admin/users', { headers: authHeaders(), credentials: 'include' }));
-    }
-    const [catRes, locRes, repRes, clmRes, usrRes] = await Promise.all(reqs);
+
+    const [catRes, locRes, repRes, clmRes, hndRes, usrRes] = await Promise.all(reqs);
     if (catRes?.ok) categories = await catRes.json();
     if (locRes?.ok) locations = await locRes.json();
     if (repRes?.ok) reports = await repRes.json();
-    if (clmRes?.ok) claims = await clmRes.json();
-    if (usrRes?.ok) usersList = await usrRes.json();
+    claims = clmRes?.ok ? await clmRes.json() : [];
+    handoversList = hndRes?.ok ? await hndRes.json() : [];
+    usersList = usrRes?.ok ? await usrRes.json() : [];
   } catch (err) {
     console.error('Gagal sinkronisasi:', err);
   }
@@ -270,6 +450,8 @@ const statusBadge = s => {
   const map = {
     pending: ['b-pending', 'Menunggu Review'],
     under_verification: ['b-open', 'Aktif'],
+    need_more_proof: ['b-pending', 'Butuh Bukti Tambahan'],
+    approved: ['b-found', 'Disetujui'],
     closed: ['b-stored', 'Disimpan'],
     claimed: ['b-claimed', 'Diklaim'],
     returned: ['b-found', 'Sudah Dikembalikan'],
@@ -282,13 +464,15 @@ const typeBadge = tType => `<span class="badge ${tType === 'lost' ? 'b-lost' : '
 
 function shell(content, nav) {
   document.body.classList.remove('is-studio-mode');
+  document.body.classList.toggle('is-auth-page', nav === 'auth');
+  const isAccountNav = nav === 'account' || nav === 'auth';
   const navItems = [
     ['home', '#/', t('navHome'), I.home],
     ['lost', '#/lost', t('navLost'), I.lost],
     ['found', '#/found', t('navFound'), I.found],
     ['account', accountRoute(), t('navAccount'), I.user]
   ];
-  const userInitial = (session?.name || session?.username || 'U').trim().charAt(0).toUpperCase();
+  const userInitial = (session?.name || session?.username || 'A').trim().charAt(0).toUpperCase();
 
   $('#app').innerHTML = `
     <div class="top-bar">
@@ -314,24 +498,22 @@ function shell(content, nav) {
           <a href="#/report" class="btn-nav-cta">${t('navReport')}</a>
           ${session ? `
             <div class="tk-pub-avatar-wrap">
-              <button type="button" class="tk-pub-avatar-btn" id="pubAvatarBtn" title="Akun Saya">${esc(userInitial)}</button>
+              <button type="button" class="tk-pub-avatar-btn" id="pubAvatarBtn" title="Dashboard Admin">${esc(userInitial)}</button>
               <div class="tk-pub-dropdown" id="pubAvatarMenu">
                 <div class="tk-am-head">
                   <div class="tk-pub-avatar-btn" style="cursor:default;flex-shrink:0">${esc(userInitial)}</div>
                   <div style="min-width:0">
                     <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(session.name)}</div>
-                    <div style="font-size:12px;color:var(--tk-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(session.email || session.username)}</div>
+                    <div style="font-size:12px;color:var(--tk-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(session.username || session.email)}</div>
                     <div style="margin-top:4px">${roleBadge(session.role)}</div>
                   </div>
                 </div>
-                <a class="tk-am-item" href="#/account">${I.user} <span>Portal Akun Saya</span></a>
-                ${session.role === 'student' ? `<button type="button" class="tk-am-item" id="pubElevateBtn">${I.lock} <span>Buka Mode Petugas / Admin</span></button>` : ''}
-                ${prevSession ? `<button type="button" class="tk-am-item" id="pubRestoreBtn">${I.switchUser} <span>Kembali ke ${esc(prevSession.name)}</span></button>` : ''}
+                <a class="tk-am-item" href="#/account">${I.grid} <span>${t('navDashboard')}</span></a>
                 <button type="button" class="tk-am-item" data-theme-toggle>${themeToggleContent()}</button>
                 <button type="button" class="tk-am-item" data-logout style="color:#C8102E">${I.out} <span>${t('navLogout')}</span></button>
               </div>
             </div>
-          ` : `<a href="#/login" class="${nav === 'account' ? 'active' : ''}">${t('navLogin')}</a>`}
+          ` : `<a href="#/login" class="${isAccountNav ? 'active' : ''}">${t('navLogin')}</a>`}
         </nav>
         <button class="icon-btn mobile-toggle" id="menuBtn">${I.menu}</button>
       </div>
@@ -340,15 +522,15 @@ function shell(content, nav) {
     <nav class="mobile-menu" id="menu">
       <a href="#/">${I.home} ${t('navHome')}</a>
       <a href="#/report">${I.plus} ${t('navReport')}</a>
-      <a href="${accountRoute()}">${I.user} ${session ? `Portal Akun (${roleLabel(session.role)})` : t('navLogin')}</a>
-      ${session ? `<button data-logout>${I.out} ${t('navLogout')}</button>` : `<a href="#/register">${I.shield} ${t('navRegister')}</a>`}
+      <a href="${accountRoute()}">${I.shield} ${session ? t('navDashboard') : t('navLogin')}</a>
+      ${session ? `<button data-logout>${I.out} ${t('navLogout')}</button>` : ''}
       <button type="button" data-theme-toggle>${themeToggleContent()}</button>
     </nav>
 
     <main>${content}</main>
     
     <nav class="bottom-nav">
-      ${navItems.map(([k, h, l, ic]) => `<a class="nav-item ${nav === k ? 'active' : ''}" href="${h}">${ic}<span>${l}</span></a>`).join('')}
+      ${navItems.map(([k, h, l, ic]) => `<a class="nav-item ${(k === 'account' ? isAccountNav : nav === k) ? 'active' : ''}" href="${h}">${ic}<span>${l}</span></a>`).join('')}
     </nav>`;
 
   $('#menuBtn').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('open'); };
@@ -356,15 +538,6 @@ function shell(content, nav) {
   if (pubAvatarBtn) {
     pubAvatarBtn.onclick = e => { e.stopPropagation(); $('#pubAvatarMenu').classList.toggle('open'); };
   }
-  const pubElevateBtn = $('#pubElevateBtn');
-  if (pubElevateBtn) {
-    pubElevateBtn.onclick = () => {
-      $('#pubAvatarMenu')?.classList.remove('open');
-      openStaffElevationModal('all_reports');
-    };
-  }
-  const pubRestoreBtn = $('#pubRestoreBtn');
-  if (pubRestoreBtn) pubRestoreBtn.onclick = restorePreviousAccount;
 
   $('#langBtn').onclick = toggleLang;
   document.querySelectorAll('[data-theme-toggle]').forEach(btn => btn.onclick = toggleTheme);
@@ -377,73 +550,52 @@ function shell(content, nav) {
 }
 
 async function logout() {
-  try { await fetch('/api/v1/auth/logout', { method: 'POST', headers: authHeaders(), credentials: 'include' }); } catch (_) {}
-  session = null;
-  prevSession = null;
-  accountTab = 'overview';
-  localStorage.removeItem(KEY.session);
-  localStorage.removeItem(KEY.token);
-  localStorage.removeItem(KEY.prevSession);
-  localStorage.removeItem(KEY.prevToken);
-  toast('Berhasil keluar');
-  go('#/');
-}
-
-function restorePreviousAccount() {
-  if (!prevSession) return;
-  const prevTok = localStorage.getItem(KEY.prevToken);
-  session = prevSession;
-  localStorage.setItem(KEY.session, JSON.stringify(session));
-  if (prevTok) localStorage.setItem(KEY.token, prevTok);
-  else localStorage.removeItem(KEY.token);
-
-  prevSession = null;
-  localStorage.removeItem(KEY.prevSession);
-  localStorage.removeItem(KEY.prevToken);
-  accountTab = 'overview';
-  toast(`Kembali ke akun ${session.name} (${roleLabel(session.role)})`);
-  if ((location.hash || '').startsWith('#/account')) {
-    openAccount();
-  } else {
-    go('#/account');
-  }
+  try {
+    await fetch('/api/v1/auth/logout', { method: 'POST', headers: authHeaders(), credentials: 'include' });
+  } catch {}
+  clearLocalSession();
+  toast('Berhasil keluar dari sesi');
+  go('#/login');
 }
 
 /* ---------------------------------------------------------
-   MODAL VERIFIKASI PASSWORD PETUGAS / ADMIN DI TEMPAT
-   (Tanpa pindah halaman / tanpa ulang dari halaman login)
+   MODAL PETUGAS / ADMIN: PENERIMAAN FISIK & PENYIMPANAN BARANG
    --------------------------------------------------------- */
-function openStaffElevationModal(targetTab = 'all_reports', requireAdminOnly = false) {
-  document.getElementById('tkElevateModal')?.remove();
-
+function openStaffReceiveModal(report) {
+  document.getElementById('tkReceiveModal')?.remove();
   const modal = document.createElement('div');
-  modal.id = 'tkElevateModal';
+  modal.id = 'tkReceiveModal';
   modal.className = 'tk-modal-backdrop';
   modal.innerHTML = `
-    <div class="tk-modal-card" role="dialog" aria-modal="true" aria-labelledby="elevateTitle">
+    <div class="tk-modal-card" role="dialog" aria-modal="true">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px">
         <div>
-          <span class="tk-role-pill tk-role-admin" style="margin-bottom:6px">${requireAdminOnly ? 'Akses Khusus Admin' : 'Akses Petugas / Admin'}</span>
-          <h3 id="elevateTitle" style="margin:0;font-size:19px">Verifikasi Kata Sandi</h3>
+          <span class="tk-role-pill tk-role-admin" style="margin-bottom:6px">Penyimpanan Barang</span>
+          <h3 style="margin:0;font-size:18px">Terima &amp; Simpan Barang</h3>
         </div>
-        <button type="button" id="closeElevateBtn" style="border:none;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--tk-muted)">&times;</button>
+        <button type="button" id="closeRecvBtn" style="border:none;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--tk-muted)">&times;</button>
       </div>
-      <p style="font-size:13.5px;color:var(--tk-muted);margin:0 0 16px;line-height:1.5">
-        Masukkan kredensial <b>${requireAdminOnly ? 'Admin' : 'Petugas atau Admin'}</b> untuk membuka menu ini langsung di halaman yang sama.
+      <p style="font-size:13px;color:var(--tk-muted);margin:0 0 14px">
+        Barang: <b>${esc(report.title)}</b><br>
+        Data ciri rahasia dan lokasi loker hanya terlihat oleh pengelola.
       </p>
-      <form id="elevateForm" novalidate>
+      <form id="recvForm" novalidate>
         <div class="field" style="margin-bottom:12px">
-          <label>Username atau Email Staf</label>
-          <input type="text" name="identifier" placeholder="Contoh: admin atau petugas" value="admin" autocomplete="username">
+          <label>Lokasi Penyimpanan (Loker / Rak) <span class="req">*</span></label>
+          <input type="text" name="storage_location" value="${esc(report.storage_location || '')}" placeholder="Contoh: Loker A-03 Pos Keamanan">
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label>Kondisi Fisik Barang</label>
+          <input type="text" name="item_condition" value="${esc(report.item_condition || '')}" placeholder="Contoh: Baik, layar mulus, tanpa goresan">
         </div>
         <div class="field" style="margin-bottom:8px">
-          <label>Kata Sandi</label>
-          <input type="password" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password" autofocus>
+          <label>Catatan / Ciri Rahasia (Internal Verifikasi)</label>
+          <textarea name="secret_notes" rows="3" placeholder="Contoh: Berisi KTM atas nama Budi NIM 202400123">${esc(report.secret_notes || '')}</textarea>
         </div>
-        <p class="err" id="elevateError" style="margin:8px 0 0;font-size:13px"></p>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
-          <button type="button" class="tk-btn-soft" id="cancelElevateBtn">Batal</button>
-          <button type="submit" class="tk-btn-primary" id="submitElevateBtn">Buka Akses</button>
+        <p class="err" id="recvErr" style="margin:6px 0 0;font-size:13px"></p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+          <button type="button" class="tk-btn-soft" id="cancelRecvBtn">Batal</button>
+          <button type="submit" class="tk-btn-primary" id="submitRecvBtn">Simpan Penerimaan</button>
         </div>
       </form>
     </div>
@@ -451,80 +603,159 @@ function openStaffElevationModal(targetTab = 'all_reports', requireAdminOnly = f
   document.body.appendChild(modal);
 
   const close = () => modal.remove();
-  $('#closeElevateBtn', modal).onclick = close;
-  $('#cancelElevateBtn', modal).onclick = close;
+  $('#closeRecvBtn', modal).onclick = close;
+  $('#cancelRecvBtn', modal).onclick = close;
   modal.onclick = e => { if (e.target === modal) close(); };
 
-  const passInput = $('input[name="password"]', modal);
-  setTimeout(() => passInput?.focus(), 30);
-
-  $('#elevateForm', modal).onsubmit = async e => {
+  $('#recvForm', modal).onsubmit = async e => {
     e.preventDefault();
-    const idVal = e.currentTarget.identifier.value.trim();
-    const passVal = e.currentTarget.password.value;
-    const errEl = $('#elevateError', modal);
-    const btn = $('#submitElevateBtn', modal);
+    const storage_location = e.currentTarget.storage_location.value.trim();
+    const item_condition = e.currentTarget.item_condition.value.trim();
+    const secret_notes = e.currentTarget.secret_notes.value.trim();
+    const errEl = $('#recvErr', modal);
+    const btn = $('#submitRecvBtn', modal);
 
-    if (!idVal || !passVal) {
-      errEl.textContent = 'Username/email dan kata sandi wajib diisi.';
+    if (!storage_location) {
+      errEl.textContent = 'Lokasi penyimpanan barang wajib diisi.';
       return;
     }
 
     btn.disabled = true;
-    btn.textContent = 'Memverifikasi...';
+    btn.textContent = 'Menyimpan...';
     errEl.textContent = '';
 
     try {
-      const payload = idVal.includes('@')
-        ? { email: idVal.toLowerCase(), password: passVal }
-        : { username: idVal, password: passVal };
-
-      const res = await fetch('/api/v1/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch(`/api/v1/staff/reports/${report.id}/receive`, {
+        method: 'PATCH',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
         credentials: 'include',
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ storage_location, item_condition, secret_notes })
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Username atau kata sandi salah.');
+      if (!res.ok) throw new Error(data.error || 'Gagal mencatat penerimaan barang.');
 
-      const newUser = data.user;
-      if (!newUser || (newUser.role !== 'petugas' && newUser.role !== 'admin')) {
-        throw new Error('Akun tersebut bukan akun Petugas atau Admin.');
-      }
-      if (requireAdminOnly && newUser.role !== 'admin') {
-        throw new Error('Menu ini khusus untuk role Admin.');
-      }
-
-      // Simpan sesi mahasiswa sebelumnya agar bisa kembali 1 klik
-      if (session && session.role === 'student') {
-        prevSession = session;
-        localStorage.setItem(KEY.prevSession, JSON.stringify(prevSession));
-        const oldTok = localStorage.getItem(KEY.token);
-        if (oldTok) localStorage.setItem(KEY.prevToken, oldTok);
-      }
-
-      session = newUser;
-      localStorage.setItem(KEY.session, JSON.stringify(session));
-      if (data.token || data.access_token) {
-        localStorage.setItem(KEY.token, data.token || data.access_token);
-      }
-
-      accountTab = targetTab;
       close();
-      toast(`Mode ${roleLabel(session.role)} aktif (${session.name})`);
-
-      if ((location.hash || '').startsWith('#/account')) {
-        await syncDatabase();
-        renderAccountPortal();
-      } else {
-        go('#/account');
-      }
+      toast('Penerimaan & lokasi penyimpanan berhasil dicatat');
+      await syncDatabase();
+      renderAccountPortal();
     } catch (err) {
-      errEl.textContent = err.message || 'Verifikasi gagal.';
+      errEl.textContent = err.message;
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Buka Akses';
+      btn.textContent = 'Simpan Penerimaan';
+    }
+  };
+}
+
+/* ---------------------------------------------------------
+   MODAL SERAH TERIMA BARANG & VERIFIKASI KODE
+   --------------------------------------------------------- */
+function openHandoverModal(claim) {
+  document.getElementById('tkHandoverModal')?.remove();
+  const rep = reports.find(r => r.id === claim.report_id);
+  const modal = document.createElement('div');
+  modal.id = 'tkHandoverModal';
+  modal.className = 'tk-modal-backdrop';
+  modal.innerHTML = `
+    <div class="tk-modal-card" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px">
+        <div>
+          <span class="tk-role-pill tk-role-admin" style="margin-bottom:6px">Serah Terima Fisik</span>
+          <h3 style="margin:0;font-size:18px">Verifikasi &amp; Penyerahan Barang</h3>
+        </div>
+        <button type="button" id="closeHndBtn" style="border:none;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--tk-muted)">&times;</button>
+      </div>
+      <div class="tk-secret-box" style="margin-bottom:14px">
+        <b>Barang:</b> ${esc(claim.report_title)}<br>
+        <b>Lokasi Rak:</b> ${esc(rep?.storage_location || '-')}<br>
+        <b>Pengklaim Disetujui:</b> ${esc(claim.claimant_name)} (NIM: ${esc(claim.student_id || '-')})
+      </div>
+      <form id="handoverForm" novalidate>
+        <div class="field" style="margin-bottom:12px">
+          <label>Nama Penerima <span class="req">*</span></label>
+          <input type="text" name="recipient_name" value="${esc(claim.claimant_name)}">
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label>NIM Penerima (Cocokkan dengan KTM) <span class="req">*</span></label>
+          <input type="text" name="recipient_nim" placeholder="Masukkan NIM dari KTM fisik" value="${esc(claim.student_id || '')}">
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label>Kode Pengambilan Sekali Pakai <span class="req">*</span></label>
+          <input type="text" name="pickup_code" placeholder="Contoh: TK-XXXXXX" style="text-transform:uppercase;font-family:monospace;font-weight:700">
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label>Catatan Serah Terima</label>
+          <input type="text" name="notes" placeholder="Contoh: KTM fisik sesuai, barang diterima dalam kondisi baik">
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px">
+          <input type="checkbox" name="ktm_verified" style="width:16px;height:16px">
+          Saya sudah memeriksa KTM fisik dan mencocokkan identitas penerima.
+        </label>
+        <p class="err" id="hndErr" style="margin:6px 0 0;font-size:13px"></p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+          <button type="button" class="tk-btn-soft" id="cancelHndBtn">Batal</button>
+          <button type="submit" class="tk-btn-primary" id="submitHndBtn">Selesaikan Serah Terima</button>
+        </div>
+      </form>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const close = () => modal.remove();
+  $('#closeHndBtn', modal).onclick = close;
+  $('#cancelHndBtn', modal).onclick = close;
+  modal.onclick = e => { if (e.target === modal) close(); };
+
+  $('#handoverForm', modal).onsubmit = async e => {
+    e.preventDefault();
+    const recipient_name = e.currentTarget.recipient_name.value.trim();
+    const recipient_nim = e.currentTarget.recipient_nim.value.trim();
+    const pickup_code = e.currentTarget.pickup_code.value.trim().toUpperCase();
+    const notes = e.currentTarget.notes.value.trim();
+    const ktm_verified = e.currentTarget.ktm_verified.checked;
+    const errEl = $('#hndErr', modal);
+    const btn = $('#submitHndBtn', modal);
+
+    if (!recipient_name || !recipient_nim || !pickup_code) {
+      errEl.textContent = 'Nama penerima, NIM, dan kode pengambilan wajib diisi.';
+      return;
+    }
+    if (!ktm_verified) {
+      errEl.textContent = 'Centang verifikasi KTM fisik terlebih dahulu.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Memproses...';
+    errEl.textContent = '';
+
+    try {
+      const res = await fetch('/api/v1/staff/handovers', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        credentials: 'include',
+        body: JSON.stringify({
+          claim_id: claim.id,
+          recipient_name,
+          recipient_nim,
+          pickup_code,
+          ktm_verified,
+          storage_location: rep?.storage_location || '',
+          notes
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Gagal menyelesaikan serah terima.');
+
+      close();
+      toast('Serah terima selesai! Status barang diperbarui menjadi Dikembalikan.');
+      await syncDatabase();
+      renderAccountPortal();
+    } catch (err) {
+      errEl.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Selesaikan Serah Terima';
     }
   };
 }
@@ -579,1250 +810,864 @@ async function pageHome() {
 }
 
 /* ---------------------------------------------------------
-   HALAMAN LOGIN 2 LANGKAH + FITUR LUPA PASSWORD
+   HALAMAN LOGIN ADMINISTRATOR (1 HALAMAN: USERNAME + PASSWORD)
    --------------------------------------------------------- */
 function pageLogin() {
-  let mode = 'step1';
-  let identifier = session?.username || session?.email || '';
-  let resetEmail = '';
-  let generatedCode = '';
   let showPass = false;
+  const redirectHint = postLoginRedirect === '#/report'
+    ? `<div class="tk-auth-notice">Masuk sebagai administrator terlebih dahulu untuk mengakses formulir laporan.</div>`
+    : '';
 
-  const draw = () => {
-    const initial = (identifier || resetEmail || 'T').trim().charAt(0).toUpperCase();
-
-    let bodyHtml = '';
-    if (mode === 'step1') {
-      bodyHtml = `
-        <div class="tk-auth-head">
-          <span class="tk-wordmark" style="font-size:28px">TemuKampus</span>
-          <h2>Masuk</h2>
-          <p>Gunakan akun Mahasiswa, Petugas, atau Admin</p>
-        </div>
-        <form id="step1Form" novalidate>
-          <input type="text" class="tk-auth-input" name="identifier" placeholder="Email kampus atau username" value="${esc(identifier)}" autocomplete="username" autofocus>
-          <p class="err" id="loginError" role="alert" style="margin-top:10px"></p>
-          <div class="tk-auth-actions">
-            <a class="tk-link-btn" href="#/register">Buat akun mahasiswa</a>
-            <button type="submit" class="tk-next-btn">Berikutnya</button>
-          </div>
-        </form>
-      `;
-    } else if (mode === 'step2') {
-      bodyHtml = `
-        <div class="tk-auth-head">
-          <span class="tk-wordmark" style="font-size:28px">TemuKampus</span>
-          <h2>Selamat datang</h2>
-          <button type="button" class="tk-account-chip" id="switchAccountBtn" title="Ganti akun">
-            <span class="tk-chip-avatar">${esc(initial)}</span>
-            <span>${esc(identifier)}</span>
-            <span style="font-size:11px;opacity:0.7">▾</span>
-          </button>
-        </div>
-        <form id="step2Form" novalidate>
-          <input type="${showPass ? 'text' : 'password'}" class="tk-auth-input" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password" autofocus>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap">
-            <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;user-select:none">
-              <input type="checkbox" id="togglePassChk" ${showPass ? 'checked' : ''} style="width:16px;height:16px;accent-color:#C8102E">
-              <span>Tampilkan kata sandi</span>
-            </label>
-            <button type="button" class="tk-link-btn" id="toForgotBtn" style="font-size:13px;padding:0">Lupa kata sandi?</button>
-          </div>
-          <p class="err" id="loginError" role="alert" style="margin-top:10px"></p>
-          <div class="tk-auth-actions">
-            <button type="button" class="tk-link-btn" id="backStepBtn">Ganti akun</button>
-            <button type="submit" class="tk-next-btn" id="loginSubmit">Masuk</button>
-          </div>
-        </form>
-      `;
-    } else if (mode === 'forgot1') {
-      bodyHtml = `
-        <div class="tk-auth-head">
-          <span class="tk-wordmark" style="font-size:28px">TemuKampus</span>
-          <h2>Pemulihan Akun</h2>
-          <p>Masukkan email kampus atau username untuk mendapatkan kode reset kata sandi</p>
-        </div>
-        <form id="forgot1Form" novalidate>
-          <input type="text" class="tk-auth-input" name="identifier" placeholder="Email kampus atau username" value="${esc(identifier)}" autofocus>
-          <p class="err" id="loginError" role="alert" style="margin-top:10px"></p>
-          <div class="tk-auth-actions">
-            <button type="button" class="tk-link-btn" id="cancelForgotBtn">Kembali ke Masuk</button>
-            <button type="submit" class="tk-next-btn" id="sendCodeBtn">Kirim Kode</button>
-          </div>
-        </form>
-      `;
-    } else if (mode === 'forgot2') {
-      bodyHtml = `
-        <div class="tk-auth-head">
-          <span class="tk-wordmark" style="font-size:28px">TemuKampus</span>
-          <h2>Atur Ulang Kata Sandi</h2>
-          <p>Masukkan kode verifikasi 6 digit dan kata sandi barumu untuk <b>${esc(resetEmail)}</b></p>
-        </div>
-        ${generatedCode ? `
-          <div class="tk-otp-box">
-            <div>Kode verifikasi pemulihan akun (berlaku 15 menit):</div>
-            <div class="tk-otp-code">${esc(generatedCode)}</div>
-          </div>
-        ` : ''}
-        <form id="forgot2Form" style="margin-top:14px" novalidate>
-          <input type="text" class="tk-auth-input" name="code" placeholder="Kode verifikasi 6 digit" maxlength="6" value="${esc(generatedCode)}" style="margin-bottom:12px">
-          <input type="${showPass ? 'text' : 'password'}" class="tk-auth-input" name="new_password" placeholder="Kata sandi baru (min. 6 karakter)" autofocus>
-          <label style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;cursor:pointer;user-select:none">
-            <input type="checkbox" id="togglePassChk" ${showPass ? 'checked' : ''} style="width:16px;height:16px;accent-color:#C8102E">
-            <span>Tampilkan kata sandi</span>
-          </label>
-          <p class="err" id="loginError" role="alert" style="margin-top:10px"></p>
-          <div class="tk-auth-actions">
-            <button type="button" class="tk-link-btn" id="cancelForgotBtn">Batal</button>
-            <button type="submit" class="tk-next-btn" id="resetSubmitBtn">Simpan Sandi Baru</button>
-          </div>
-        </form>
-      `;
-    }
-
-    shell(`<div class="tk-auth-wrap">${bodyHtml}</div>`, 'account');
-
-    if (mode === 'step1') {
-      $('#step1Form').onsubmit = e => {
-        e.preventDefault();
-        const val = e.currentTarget.identifier.value.trim();
-        if (!val) { $('#loginError').textContent = 'Masukkan email kampus atau username terlebih dahulu.'; return; }
-        identifier = val;
-        mode = 'step2';
-        draw();
-      };
-    } else if (mode === 'step2') {
-      $('#switchAccountBtn').onclick = () => { mode = 'step1'; draw(); };
-      $('#backStepBtn').onclick = () => { mode = 'step1'; draw(); };
-      $('#toForgotBtn').onclick = () => { mode = 'forgot1'; draw(); };
-      $('#togglePassChk').onchange = e => {
-        const curPass = $('#step2Form').password.value;
-        showPass = e.target.checked;
-        draw();
-        const inp = $('#step2Form').password;
-        inp.value = curPass;
-        inp.focus();
-      };
-      $('#step2Form').onsubmit = async e => {
-        e.preventDefault();
-        const btn = $('#loginSubmit'), errEl = $('#loginError'), password = e.currentTarget.password.value;
-        if (!password) { errEl.textContent = 'Masukkan kata sandi.'; return; }
-
-        btn.disabled = true; btn.textContent = 'Memverifikasi...'; errEl.textContent = '';
-        try {
-          const loginPayload = identifier.includes('@')
-            ? { email: identifier.toLowerCase(), password }
-            : { username: identifier, password };
-
-          const res = await fetch('/api/v1/auth/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify(loginPayload)
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.error || 'Kata sandi atau akun tidak cocok.');
-
-          session = data.user;
-          prevSession = null;
-          localStorage.removeItem(KEY.prevSession);
-          localStorage.removeItem(KEY.prevToken);
-          if (data.token || data.access_token) {
-            localStorage.setItem(KEY.token, data.token || data.access_token);
-          }
-          accountTab = 'overview';
-          localStorage.setItem(KEY.session, JSON.stringify(session));
-          toast(`Masuk sebagai ${session.name} (${roleLabel(session.role)})`);
-          go('#/account');
-        } catch (err) {
-          errEl.textContent = err.message || 'Tidak dapat terhubung ke server.';
-        } finally {
-          btn.disabled = false; btn.textContent = 'Masuk';
-        }
-      };
-    } else if (mode === 'forgot1') {
-      $('#cancelForgotBtn').onclick = () => { mode = 'step1'; draw(); };
-      $('#forgot1Form').onsubmit = async e => {
-        e.preventDefault();
-        const btn = $('#sendCodeBtn'), errEl = $('#loginError');
-        const val = e.currentTarget.identifier.value.trim();
-        if (!val) { errEl.textContent = 'Masukkan email kampus atau username.'; return; }
-
-        identifier = val;
-        btn.disabled = true; btn.textContent = 'Mengirim...'; errEl.textContent = '';
-        try {
-          const forgotPayload = val.includes('@')
-            ? { email: val.toLowerCase() }
-            : { username: val };
-
-          const res = await fetch('/api/v1/auth/forgot-password', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(forgotPayload)
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.error || 'Akun tidak ditemukan.');
-
-          resetEmail = data.email || val;
-          generatedCode = data.reset_code || '';
-          toast('Kode pemulihan akun telah dibuat');
-          mode = 'forgot2';
-          draw();
-        } catch (err) {
-          errEl.textContent = err.message;
-        } finally {
-          btn.disabled = false; btn.textContent = 'Kirim Kode';
-        }
-      };
-    } else if (mode === 'forgot2') {
-      $('#cancelForgotBtn').onclick = () => { mode = 'step1'; draw(); };
-      $('#togglePassChk').onchange = e => {
-        const curCode = $('#forgot2Form').code.value;
-        const curNewPass = $('#forgot2Form').new_password.value;
-        showPass = e.target.checked;
-        draw();
-        $('#forgot2Form').code.value = curCode;
-        const inp = $('#forgot2Form').new_password;
-        inp.value = curNewPass;
-        inp.focus();
-      };
-      $('#forgot2Form').onsubmit = async e => {
-        e.preventDefault();
-        const btn = $('#resetSubmitBtn'), errEl = $('#loginError');
-        const code = e.currentTarget.code.value.trim();
-        const newPassword = e.currentTarget.new_password.value;
-        if (!code || newPassword.length < 6) {
-          errEl.textContent = 'Masukkan kode 6 digit dan kata sandi baru minimal 6 karakter.';
-          return;
-        }
-
-        btn.disabled = true; btn.textContent = 'Menyimpan...'; errEl.textContent = '';
-        try {
-          const res = await fetch('/api/v1/auth/reset-password', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: resetEmail, code, new_password: newPassword })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.error || 'Gagal memperbarui kata sandi.');
-
-          toast('Kata sandi berhasil diperbarui! Silakan masuk.');
-          identifier = resetEmail;
-          generatedCode = '';
-          mode = 'step2';
-          draw();
-        } catch (err) {
-          errEl.textContent = err.message;
-        } finally {
-          btn.disabled = false; btn.textContent = 'Simpan Sandi Baru';
-        }
-      };
-    }
-  };
-  draw();
-}
-
-/* ---------------------------------------------------------
-   HALAMAN DAFTAR MAHASISWA
-   --------------------------------------------------------- */
-function pageRegister() {
   shell(`
-    <div class="tk-auth-wrap">
-      <div class="tk-auth-head">
-        <span class="tk-wordmark" style="font-size:28px">TemuKampus</span>
-        <h2>Buat Akun Mahasiswa</h2>
-        <p>Daftar untuk memantau laporan dan klaim barangmu</p>
-      </div>
-      <form id="regForm" novalidate>
-        ${field('Nama Lengkap', '<input type="text" name="name" placeholder="Nama Mahasiswa">')}
-        ${field('Email Kampus', '<input type="email" name="email" placeholder="nama@student.ac.id">')}
-        ${field('Kata Sandi (min. 6 karakter)', '<input type="password" name="password" placeholder="********">')}
-        <p class="err" id="regError" style="margin-top:10px"></p>
-        <div class="tk-auth-actions">
-          <a class="tk-link-btn" href="#/login">Sudah punya akun? Masuk</a>
-          <button type="submit" class="tk-next-btn" id="regSubmit">Daftar</button>
+    <div class="tk-auth-split">
+      <aside class="tk-auth-aside">
+        <div>
+          <span class="tk-auth-aside-badge">${I.shield} Portal Administrator</span>
+          <h3>Dashboard Pengelola TemuKampus.</h3>
+          <p>Sistem manajemen pelaporan, moderasi barang hilang-temuan, verifikasi klaim, dan serah terima civitas UKWMS.</p>
+          <div class="tk-auth-perks">
+            <div class="tk-auth-perk">${I.lock} <span>Autentikasi terenkripsi bcrypt &amp; sesi cookie HttpOnly 12 jam</span></div>
+            <div class="tk-auth-perk">${I.shield} <span>Kontrol penuh laporan, lokasi, kategori, tag, &amp; klaim</span></div>
+            <div class="tk-auth-perk">${I.found} <span>Audit serah terima barang dengan kode verifikasi</span></div>
+          </div>
         </div>
-      </form>
+        <div style="font-size:12px;opacity:.8">One Campus &middot; Lost &amp; Found System</div>
+      </aside>
+      <div class="tk-auth-main">
+        <div class="tk-auth-head">
+          <span class="tk-wordmark" style="font-size:28px">TemuKampus</span>
+          <h2>Login Administrator</h2>
+          <p>Masukkan username dan kata sandi administrator</p>
+        </div>
+        ${redirectHint}
+        <form id="adminLoginForm" novalidate>
+          <div class="field" style="margin-bottom:14px">
+            <label>Username <span class="req">*</span></label>
+            <input type="text" name="username" placeholder="Masukkan username administrator" autocomplete="username" autofocus>
+          </div>
+          <div class="field" style="margin-bottom:10px">
+            <label>Kata Sandi <span class="req">*</span></label>
+            <input type="password" name="password" id="adminPassInp" placeholder="Masukkan kata sandi" autocomplete="current-password">
+          </div>
+          <div style="margin-bottom:14px">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--tk-muted);cursor:pointer">
+              <input type="checkbox" id="toggleShowPass" style="width:15px;height:15px"> Tampilkan kata sandi
+            </label>
+          </div>
+          <p class="err" id="loginErr" style="margin:0 0 12px"></p>
+          <button type="submit" class="tk-btn-primary" id="submitLoginBtn" style="width:100%">Masuk ke Dashboard</button>
+        </form>
+      </div>
     </div>
-  `, 'account');
+  `, 'auth');
 
-  $('#regForm').onsubmit = async e => {
+  $('#toggleShowPass').onchange = e => {
+    showPass = e.target.checked;
+    const inp = $('#adminPassInp');
+    if (inp) inp.type = showPass ? 'text' : 'password';
+  };
+
+  $('#adminLoginForm').onsubmit = async e => {
     e.preventDefault();
-    const f = e.currentTarget, errEl = $('#regError'), btn = $('#regSubmit');
-    errEl.textContent = ''; btn.disabled = true;
+    const username = e.currentTarget.username.value.trim();
+    const password = e.currentTarget.password.value;
+    const errEl = $('#loginErr');
+    const btn = $('#submitLoginBtn');
+
+    if (!username || !password) {
+      errEl.textContent = 'Username dan kata sandi wajib diisi.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Memverifikasi...';
+    errEl.textContent = '';
+
     try {
-      const res = await fetch('/api/v1/auth/register', {
+      const payload = username.includes('@')
+        ? { email: username.toLowerCase(), password }
+        : { username, password };
+
+      const res = await fetch('/api/v1/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ full_name: f.name.value.trim(), email: f.email.value.trim().toLowerCase(), password: f.password.value })
+        credentials: 'include',
+        body: JSON.stringify(payload)
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Gagal mendaftar');
-      toast('Akun berhasil dibuat! Silakan masuk.');
-      go('#/login');
+      if (!res.ok) throw new Error(data.error || 'Username atau kata sandi salah.');
+
+      session = data.user;
+      localStorage.setItem(KEY.session, JSON.stringify(session));
+      if (data.token || data.access_token) {
+        localStorage.setItem(KEY.token, data.token || data.access_token);
+      }
+
+      accountTab = 'overview';
+      toast(`Selamat datang, ${session.name}`);
+      const nextRoute = postLoginRedirect || '#/account';
+      postLoginRedirect = '';
+      go(nextRoute);
     } catch (err) {
       errEl.textContent = err.message;
     } finally {
       btn.disabled = false;
+      btn.textContent = 'Masuk ke Dashboard';
     }
   };
 }
 
 /* ---------------------------------------------------------
-   HALAMAN DAFTAR BARANG + PAGINASI ALA GOOGLE (TemuuuuuKampus >)
+   HALAMAN DAFTAR BARANG HILANG / TEMUAN
    --------------------------------------------------------- */
-const filterState = {
-  lost: { q: '', cat: '', loc: '', date: '', page: 1 },
-  found: { q: '', cat: '', loc: '', date: '', page: 1 }
-};
-
-function buildGooglePagination(currentPage, totalPages) {
-  const maxLetters = Math.min(10, Math.max(totalPages, 4));
-  const pagesToShow = Array.from({ length: maxLetters }, (_, idx) => idx + 1);
-
-  const uColumns = pagesToShow.map(p => {
-    const isActive = p === currentPage;
-    const isDisabled = p > totalPages;
-    return `
-      <span class="g-col">
-        <span class="${isActive ? 'tk-red' : 'tk-amber'}">u</span>
-        ${isDisabled
-          ? `<span class="g-page-link" style="opacity:0.35;cursor:default">${p}</span>`
-          : `<button type="button" class="g-page-link ${isActive ? 'active' : ''}" data-gpage="${p}">${p}</button>`
-        }
-      </span>`;
-  }).join('');
-
-  return `
-    <div class="g-pagination" aria-label="Navigasi halaman">
-      <div class="g-wordmark-row">
-        <span class="g-col"><span class="tk-red">T</span><span class="g-page-link" style="visibility:hidden">0</span></span>
-        <span class="g-col"><span class="tk-red">e</span><span class="g-page-link" style="visibility:hidden">0</span></span>
-        <span class="g-col"><span class="tk-red">m</span><span class="g-page-link" style="visibility:hidden">0</span></span>
-        ${uColumns}
-        <span class="g-col"><span class="tk-red">K</span><span class="g-page-link" style="visibility:hidden">0</span></span>
-        <span class="g-col"><span class="tk-red">a</span><span class="g-page-link" style="visibility:hidden">0</span></span>
-        <span class="g-col"><span class="tk-red">m</span><span class="g-page-link" style="visibility:hidden">0</span></span>
-        <span class="g-col"><span class="tk-red">p</span><span class="g-page-link" style="visibility:hidden">0</span></span>
-        <span class="g-col"><span class="tk-red">u</span><span class="g-page-link" style="visibility:hidden">0</span></span>
-        <span class="g-col"><span class="tk-red">s</span><span class="g-page-link" style="visibility:hidden">0</span></span>
-        ${currentPage < totalPages ? `
-          <span class="g-col" style="margin-left:10px">
-            <span class="tk-red" style="font-size:24px;line-height:1.2">&rsaquo;</span>
-            <button type="button" class="g-page-link" data-gpage="${currentPage + 1}">Berikutnya</button>
-          </span>` : ''}
-      </div>
-    </div>`;
-}
-
 async function pageList(type) {
   await syncDatabase();
-  const st = filterState[type];
-  const pq = sessionStorage.getItem('tk_q');
-  if (pq !== null) { st.q = pq; st.page = 1; sessionStorage.removeItem('tk_q'); }
+  let q = sessionStorage.getItem('tk_q') || '';
+  sessionStorage.removeItem('tk_q');
+  let cat = '';
+  let loc = '';
+  let days = '';
+  let page = 1;
+
   const isLost = type === 'lost';
-
   shell(`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap">
-      <h2 style="color:var(--primary);margin:0;">${isLost ? t('btnLost') : t('btnFound')}</h2>
-      <a class="btn btn-primary btn-sm" href="#/report">${I.plus} ${t('navReport')}</a>
+    <div class="section-title" style="margin-top:8px">
+      <h2>${isLost ? t('btnLost') : t('btnFound')}</h2>
+      <a class="btn btn-primary" style="width:auto;padding:10px 16px" href="#/report">${I.plus} ${t('navReport')}</a>
     </div>
-
-    <form id="filterForm" style="margin-top:8px; margin-bottom:24px;">
-      <div class="g-search-bar">
-        <span style="width:18px;height:18px;color:#5f6368;display:inline-flex">${I.search}</span>
-        <input type="text" name="q" placeholder="${t('searchPlaceholder')}" value="${esc(st.q)}">
-        ${st.q ? `<button type="button" id="clearQBtn" style="background:none;border:none;font-size:18px;color:#70757a;cursor:pointer">&times;</button>` : ''}
-        <button type="submit" class="btn btn-primary btn-sm" style="border-radius:999px">${t('btnSearch')}</button>
-      </div>
-      <div class="filters" style="margin-top:14px">
-        <select name="cat">
-          <option value="">${t('filterCat')}</option>
-          ${categories.map(c => `<option value="${esc(c.id)}" ${st.cat === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
-        </select>
-        <select name="loc">
-          <option value="">${t('filterLoc')}</option>
-          ${locations.map(l => `<option value="${esc(l.id)}" ${st.loc === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
-        </select>
-        <select name="date">
+    <div class="card" style="margin:14px 0 20px">
+      <div class="search" style="margin-bottom:12px">${I.search}<input type="text" id="fQuery" value="${esc(q)}" placeholder="${t('searchPlaceholder')}"></div>
+      <div class="btn-row" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+        <select id="fCat"><option value="">${t('filterCat')}</option>${categories.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')}</select>
+        <select id="fLoc"><option value="">${t('filterLoc')}</option>${locations.map(l => `<option value="${esc(l.name)}">${esc(l.name)}</option>`).join('')}</select>
+        <select id="fDate">
           <option value="">${t('filterDateAll')}</option>
-          <option value="7" ${st.date === '7' ? 'selected' : ''}>${t('filterDate7')}</option>
-          <option value="30" ${st.date === '30' ? 'selected' : ''}>${t('filterDate30')}</option>
+          <option value="7">${t('filterDate7')}</option>
+          <option value="30">${t('filterDate30')}</option>
         </select>
+        <button type="button" class="btn btn-soft" id="fReset">${t('btnClearFilter')}</button>
       </div>
-    </form>
-
-    <div id="results"></div>
-  `, type);
+    </div>
+    <div id="listGrid" class="item-grid"></div>
+    <div id="listPager" style="display:flex;justify-content:center;gap:8px;margin-top:22px"></div>
+  `, isLost ? 'lost' : 'found');
 
   const render = () => {
     const now = Date.now();
-    const allFiltered = reports
-      .filter(i => i.type === type && i.status !== 'rejected')
-      .filter(i => !st.q || i.title.toLowerCase().includes(st.q.toLowerCase().trim()) || i.description.toLowerCase().includes(st.q.toLowerCase().trim()))
-      .filter(i => !st.cat || i.category_id === st.cat)
-      .filter(i => !st.loc || i.location_id === st.loc)
-      .filter(i => !st.date || (now - new Date(i.created_at)) / 864e5 <= +st.date);
+    const filtered = reports.filter(r => {
+      if (r.type !== type || r.status === 'rejected') return false;
+      if (q && !`${r.title} ${r.description} ${r.location} ${r.category}`.toLowerCase().includes(q.toLowerCase())) return false;
+      if (cat && r.category !== cat) return false;
+      if (loc && r.location !== loc) return false;
+      if (days) {
+        const diffDays = (now - new Date(r.created_at).getTime()) / (1000 * 3600 * 24);
+        if (diffDays > Number(days)) return false;
+      }
+      return true;
+    });
 
-    const totalPages = Math.max(1, Math.ceil(allFiltered.length / ITEMS_PER_PAGE));
-    if (st.page > totalPages) st.page = totalPages;
-    const startIdx = (st.page - 1) * ITEMS_PER_PAGE;
-    const pageItems = allFiltered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+    const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+    if (page > totalPages) page = totalPages;
+    const slice = filtered.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
 
-    const results = $('#results');
-    if (!allFiltered.length) {
-      results.innerHTML = `
-        <div class="state">
-          <div class="ico">${I.search}</div>
-          <h3>${t('noResults')}</h3>
-          <p>${t('noResultsSub')}</p>
-          <div class="stack"><button type="button" class="btn btn-ghost" id="resetAllBtn">${t('btnClearFilter')}</button></div>
-        </div>`;
-      $('#resetAllBtn').onclick = () => { Object.assign(st, { q: '', cat: '', loc: '', date: '', page: 1 }); pageList(type); };
-      return;
-    }
+    $('#listGrid').innerHTML = slice.length
+      ? slice.map(itemCard).join('')
+      : `<div class="card" style="grid-column:1/-1;text-align:center;padding:32px"><h3>${t('noResults')}</h3><p class="hint">${t('noResultsSub')}</p></div>`;
 
-    const popularPills = categories.slice(0, 6).map(c => `
-      <button type="button" class="g-related-pill" data-quick-cat="${esc(c.id)}">
-        <span style="width:16px;height:16px;color:#5f6368;display:inline-flex">${I.search}</span>
-        <span>${isLost ? 'Barang hilang' : 'Barang temuan'} <b>${esc(c.name)}</b></span>
-      </button>`).join('');
-
-    results.innerHTML = `
-      <p class="hint" style="margin-bottom:14px">
-        Menampilkan <b>${startIdx + 1}–${Math.min(startIdx + ITEMS_PER_PAGE, allFiltered.length)}</b> dari <b>${allFiltered.length}</b> barang ${isLost ? 'hilang' : 'temuan'} (Halaman ${st.page} dari ${totalPages})
-      </p>
-      <div class="item-grid">${pageItems.map(itemCard).join('')}</div>
-      ${popularPills ? `
-        <div class="g-related-box">
-          <h3 style="font-size:17px;margin:0">Pencarian kategori terkait</h3>
-          <div class="g-related-grid">${popularPills}</div>
-        </div>` : ''}
-      ${buildGooglePagination(st.page, totalPages)}
-    `;
+    $('#listPager').innerHTML = totalPages > 1
+      ? Array.from({ length: totalPages }, (_, idx) => {
+          const p = idx + 1;
+          return `<button type="button" class="btn ${p === page ? 'btn-primary' : 'btn-soft'}" style="width:auto;padding:8px 14px" data-page="${p}">${p}</button>`;
+        }).join('')
+      : '';
 
     bindOpen();
-    document.querySelectorAll('[data-gpage]').forEach(btn => {
-      btn.onclick = () => { st.page = parseInt(btn.dataset.gpage, 10) || 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-    });
-    document.querySelectorAll('[data-quick-cat]').forEach(btn => {
-      btn.onclick = () => { st.cat = btn.dataset.quickCat; st.page = 1; pageList(type); };
-    });
+    document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => { page = Number(b.dataset.page); render(); });
   };
 
-  $('#filterForm').onsubmit = e => {
-    e.preventDefault();
-    const f = e.target;
-    st.q = f.q.value; st.cat = f.cat.value; st.loc = f.loc.value; st.date = f.date.value; st.page = 1;
+  $('#fQuery').oninput = e => { q = e.target.value; page = 1; render(); };
+  $('#fCat').onchange = e => { cat = e.target.value; page = 1; render(); };
+  $('#fLoc').onchange = e => { loc = e.target.value; page = 1; render(); };
+  $('#fDate').onchange = e => { days = e.target.value; page = 1; render(); };
+  $('#fReset').onclick = () => {
+    q = ''; cat = ''; loc = ''; days = ''; page = 1;
+    $('#fQuery').value = ''; $('#fCat').value = ''; $('#fLoc').value = ''; $('#fDate').value = '';
     render();
   };
-  $('#filterForm').onchange = e => {
-    if (e.target.tagName === 'SELECT') {
-      const f = $('#filterForm');
-      st.cat = f.cat.value; st.loc = f.loc.value; st.date = f.date.value; st.page = 1;
-      render();
-    }
-  };
-  const clearQ = $('#clearQBtn');
-  if (clearQ) clearQ.onclick = () => { st.q = ''; st.page = 1; pageList(type); };
+
   render();
 }
 
 /* ---------------------------------------------------------
-   HALAMAN DETAIL BARANG
+   HALAMAN DETAIL BARANG + PENGAJUAN KLAIM
    --------------------------------------------------------- */
-async function pageItem(id) {
+async function pageDetail(id) {
   await syncDatabase();
-  const it = reports.find(i => i.id === id);
+  const it = reports.find(r => r.id === id);
   if (!it) {
-    return shell(`<div class="state"><div class="ico bad">${I.alert}</div><h3>Barang tidak ditemukan</h3><a class="btn btn-primary" href="#/">${t('btnBack')}</a></div>`, 'home');
+    shell(`<div class="card" style="text-align:center;padding:32px"><h3>Barang tidak ditemukan</h3><a class="btn btn-soft" style="margin-top:14px;width:auto" href="#/">${t('btnBack')}</a></div>`, 'home');
+    return;
   }
 
-  const canClaim = it.type === 'found' && !['claimed', 'returned', 'rejected'].includes(it.status);
+  let proofImgData = '';
+  const canClaim = it.type === 'found' && it.status === 'under_verification';
+  const isStaffOrAdmin = session?.role === 'petugas' || session?.role === 'admin';
 
   shell(`
-    <button class="btn btn-ghost" id="backBtn" style="margin-bottom:20px">${I.back} ${t('btnBack')}</button>
-    <div class="photo big" style="border-radius:20px;overflow:hidden;box-shadow:var(--tk-shadow)"><img src="${getItemImage(it)}" alt="${esc(it.title)}"></div>
-    <div style="margin-top:22px">
-      <h2 style="margin-bottom:8px">${esc(it.title)}</h2>
-      <div>${typeBadge(it.type)}${statusBadge(it.status)}</div>
-    </div>
-    <p style="margin-top:14px; font-size:15.5px; line-height:1.6">${esc(it.description)}</p>
-    <div class="card" style="margin-top:22px;border-radius:18px">
-      <div class="kv"><span>${t('lblCategory')}</span><span>${esc(it.category)}</span></div>
-      <div class="kv"><span>${t('lblLocation')}</span><span>${esc(it.location)}</span></div>
-      <div class="kv"><span>Pelapor</span><span>${esc(it.reporter_name || 'Pelapor Publik')}</span></div>
-      <div class="kv"><span>${t('lblReportedDate')}</span><span>${fmtDate(it.created_at)}</span></div>
-      <div class="kv"><span>${t('lblStatus')}</span><span>${statusBadge(it.status)}</span></div>
-    </div>
-    <div class="stack" style="margin-top:24px">
-      ${canClaim ? `<button class="btn btn-primary" id="claimBtn">${t('btnClaim')}</button>` : ''}
-      ${it.type === 'lost' ? `<a class="btn btn-soft" href="#/found">${t('btnFound')}</a>` : ''}
-    </div>
-  `, it.type);
+    <a class="btn btn-soft" style="width:auto;margin-bottom:16px" href="#/${it.type === 'lost' ? 'lost' : 'found'}">${I.back} ${t('btnBack')}</a>
+    <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start">
+      <div class="photo" style="border-radius:14px;overflow:hidden;border:1px solid var(--border)">
+        <img src="${getItemImage(it)}" alt="${esc(it.title)}" style="width:100%;max-height:360px;object-fit:cover;display:block">
+      </div>
+      <div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${typeBadge(it.type)}${statusBadge(it.status)}</div>
+        <h2 style="margin:0 0 12px">${esc(it.title)}</h2>
+        <p style="line-height:1.6;margin:0 0 16px">${esc(it.description)}</p>
+        <div style="display:grid;gap:8px;font-size:14px;padding:14px;background:var(--bg);border-radius:12px">
+          <div><b>${t('lblCategory')}:</b> ${esc(it.category)}</div>
+          <div><b>${t('lblLocation')}:</b> ${esc(it.location)}</div>
+          <div><b>${t('lblReportedDate')}:</b> ${fmtDate(it.created_at)}</div>
+          ${it.item_condition ? `<div><b>Kondisi:</b> ${esc(it.item_condition)}</div>` : ''}
+          ${isStaffOrAdmin && it.storage_location ? `<div><b>Lokasi Penyimpanan:</b> ${esc(it.storage_location)}</div>` : ''}
+          ${isStaffOrAdmin && it.secret_notes ? `<div class="tk-secret-box"><b>Catatan Rahasia (Internal):</b> ${esc(it.secret_notes)}</div>` : ''}
+        </div>
 
-  $('#backBtn').onclick = () => go('#/' + it.type);
-  const c = $('#claimBtn');
-  if (c) c.onclick = () => go('#/claim/' + it.id);
+        ${canClaim ? `
+          <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border)">
+            <h3 style="margin:0 0 8px">${t('btnClaim')}</h3>
+            <form id="claimForm" novalidate>
+              <div class="field" style="margin-bottom:10px">
+                <label>Nama Lengkap Pengklaim <span class="req">*</span></label>
+                <input type="text" name="claimant_name" value="${esc(session?.name || '')}" placeholder="Contoh: Budi Santoso">
+              </div>
+              <div class="field" style="margin-bottom:10px">
+                <label>NIM Mahasiswa <span class="req">*</span></label>
+                <input type="text" name="student_id" placeholder="Contoh: 202400123">
+              </div>
+              <div class="field" style="margin-bottom:10px">
+                <label>Email Aktif <span class="req">*</span></label>
+                <input type="email" name="email" value="${esc(session?.email || '')}" placeholder="nama@student.ac.id">
+              </div>
+              <div class="field" style="margin-bottom:10px">
+                <label>Bukti Kepemilikan / Ciri Khusus <span class="req">*</span></label>
+                <textarea name="proof_description" rows="3" placeholder="Jelaskan ciri spesifik yang hanya diketahui pemilik (isi barang, nomor seri, stiker, wallpaper, dll)"></textarea>
+              </div>
+              <div class="field" style="margin-bottom:10px">
+                <label>Foto Bukti Pendukung (opsional)</label>
+                <input type="file" id="proofPhotoInp" accept="image/*">
+              </div>
+              <p class="err" id="claimErr"></p>
+              <button type="submit" class="btn btn-primary" id="submitClaimBtn">Kirim Pengajuan Klaim</button>
+            </form>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `, it.type === 'lost' ? 'lost' : 'found');
+
+  const proofPhotoInp = $('#proofPhotoInp');
+  if (proofPhotoInp) {
+    proofPhotoInp.onchange = e => {
+      const f = e.target.files?.[0];
+      if (f) compressImage(f, dataUrl => { proofImgData = dataUrl; toast('Foto bukti siap diunggah'); });
+    };
+  }
+
+  const claimForm = $('#claimForm');
+  if (claimForm) {
+    claimForm.onsubmit = async e => {
+      e.preventDefault();
+      const claimant_name = e.currentTarget.claimant_name.value.trim();
+      const student_id = e.currentTarget.student_id.value.trim();
+      const email = e.currentTarget.email.value.trim();
+      const proof_description = e.currentTarget.proof_description.value.trim();
+      const errEl = $('#claimErr');
+      const btn = $('#submitClaimBtn');
+
+      if (!claimant_name || !student_id || !email || !proof_description) {
+        errEl.textContent = 'Nama, NIM, email, dan deskripsi bukti kepemilikan wajib diisi.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+      errEl.textContent = '';
+
+      try {
+        const res = await fetch('/api/v1/claims', {
+          method: 'POST',
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          credentials: 'include',
+          body: JSON.stringify({
+            report_id: it.id,
+            claimant_name,
+            student_id,
+            email,
+            proof_description,
+            proof_image_url: proofImgData
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Gagal mengirim klaim.');
+
+        toast('Klaim berhasil dikirim untuk diverifikasi Admin!');
+        if (session) {
+          accountTab = 'all_claims';
+          go('#/account');
+        } else {
+          go('#/found');
+        }
+      } catch (err) {
+        errEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Pengajuan Klaim';
+      }
+    };
+  }
 }
 
 /* ---------------------------------------------------------
-   HALAMAN BUAT LAPORAN
+   HALAMAN BUAT LAPORAN BARANG HILANG / TEMUAN
    --------------------------------------------------------- */
 async function pageReport() {
   await syncDatabase();
-  let type = sessionStorage.getItem('tk_type') || 'lost';
-  sessionStorage.removeItem('tk_type');
-  let photo = '';
+  let imgData = '';
+  const isStaffOrAdmin = session?.role === 'petugas' || session?.role === 'admin';
 
   shell(`
-    <h2 style="color:var(--primary); margin-bottom:6px;">${t('reportTitle')}</h2>
-    <p class="sub">${t('reportSub')}</p>
-    <div class="segmented" id="typeSeg" style="margin:22px 0">
-      <button type="button" data-t="lost" class="${type === 'lost' ? 'active' : ''}">${t('typeLost')}</button>
-      <button type="button" data-t="found" class="${type === 'found' ? 'active' : ''}">${t('typeFound')}</button>
+    <div style="max-width:640px;margin:0 auto">
+      <h2>${t('reportTitle')}</h2>
+      <p class="hint" style="margin-bottom:18px">${t('reportSub')}</p>
+      <form class="card" id="reportForm" novalidate>
+        <div class="field" style="margin-bottom:12px">
+          <label>Jenis Laporan <span class="req">*</span></label>
+          <select name="type" id="repTypeSel">
+            <option value="lost">${t('typeLost')}</option>
+            <option value="found">${t('typeFound')}</option>
+          </select>
+        </div>
+        ${field(t('lblItemName'), `<input type="text" name="title" placeholder="Contoh: Dompet Kulit Cokelat / KTM / Tumbler">`)}
+        ${field(t('lblCategoryField'), `<select name="category_id">${categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`)}
+        ${field(t('lblLocationField'), `<select name="location_id">${locations.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>`)}
+        ${field(t('lblDesc'), `<textarea name="description" rows="3" placeholder="Deskripsikan warna, merek, dan lokasi spesifik kejadian"></textarea>`)}
+        <div class="field" style="margin-bottom:12px">
+          <label>Tag Barang (pisahkan dengan koma, opsional)</label>
+          <input type="text" name="tags" placeholder="Contoh: dompet, kulit, cokelat">
+        </div>
+        ${field('Nama Pelapor', `<input type="text" name="reporter_name" value="${esc(session?.name || '')}" placeholder="Nama lengkap pelapor">`)}
+        ${field('Email / Kontak Pelapor', `<input type="email" name="reporter_email" value="${esc(session?.email || '')}" placeholder="nama@student.ac.id">`)}
+
+        ${isStaffOrAdmin ? `
+          <div style="padding:14px;background:var(--bg);border-radius:12px;margin-bottom:14px">
+            <div style="font-size:12px;font-weight:700;color:#C8102E;margin-bottom:10px">DATA INTERNAL ADMINISTRATOR</div>
+            <div class="field" style="margin-bottom:10px">
+              <label>Lokasi Penyimpanan (Loker / Rak)</label>
+              <input type="text" name="storage_location" placeholder="Contoh: Loker A-03 Pos Keamanan">
+            </div>
+            <div class="field" style="margin-bottom:10px">
+              <label>Kondisi Fisik Barang</label>
+              <input type="text" name="item_condition" placeholder="Contoh: Baik, lengkap">
+            </div>
+            <div class="field">
+              <label>Catatan / Ciri Rahasia (Tersembunyi dari Publik)</label>
+              <textarea name="secret_notes" rows="2" placeholder="Detail rahasia untuk verifikasi klaim"></textarea>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="field" style="margin-bottom:16px">
+          <label>${t('lblPhoto')}</label>
+          <input type="file" id="repPhotoInp" accept="image/*">
+          <div id="repPhotoPreview" style="margin-top:8px"></div>
+        </div>
+
+        <p class="err" id="repErr"></p>
+        <button type="submit" class="btn btn-primary" id="submitRepBtn">${t('btnSubmitReport')}</button>
+      </form>
     </div>
-    <form id="repForm" class="card" style="border-radius:20px;padding:24px" novalidate>
-      ${field(t('lblItemName'), `<input type="text" name="title" placeholder="Contoh: Botol Minum Hitam / KTM">`)}
-      ${field(t('lblCategoryField'), `
-        <select name="category_id">
-          <option value="">-- Pilih Kategori --</option>
-          ${categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}
-        </select>
-      `)}
-      ${field(t('lblLocationField'), `
-        <select name="location_id">
-          <option value="">-- Pilih Lokasi --</option>
-          ${locations.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}
-        </select>
-      `)}
-      ${field(t('lblDesc'), `<textarea name="description" placeholder="Jelaskan ciri-ciri barang, warna, atau waktu kejadian..."></textarea>`)}
-      ${field('Nama Pelapor (opsional)', `<input type="text" name="reporter_name" value="${esc(session?.name || '')}" placeholder="Nama kamu">`, false)}
-      ${field('Email Kontak (opsional)', `<input type="email" name="reporter_email" value="${esc(session?.email || '')}" placeholder="email@kampus.ac.id">`, false)}
-      ${field(t('lblPhoto'), `<label class="upload" for="photoIn" style="margin:0"><div id="photoPreview" style="display:contents">${I.img}<span>${t('btnAddPhoto')}</span></div><input id="photoIn" type="file" accept="image/*"></label>`, false)}
-      <p class="err" id="repError" style="margin-top:12px"></p>
-      <button class="btn btn-primary" id="repSubmit" style="width:100%; margin-top:16px;">${t('btnSubmitReport')}</button>
-    </form>
   `, 'home');
 
-  $('#typeSeg').onclick = e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    type = b.dataset.t;
-    $('#typeSeg').querySelectorAll('button').forEach(btn => btn.classList.toggle('active', btn.dataset.t === type));
+  $('#repPhotoInp').onchange = e => {
+    const f = e.target.files?.[0];
+    if (f) {
+      compressImage(f, dataUrl => {
+        imgData = dataUrl;
+        $('#repPhotoPreview').innerHTML = `<img src="${dataUrl}" style="max-height:140px;border-radius:10px;border:1px solid var(--border)">`;
+      });
+    }
   };
 
-  $('#photoIn').onchange = e => {
-    const f = e.target.files[0];
-    if (!f) return;
-    compressImage(f, d => {
-      photo = d;
-      $('#photoPreview').innerHTML = `<img src="${photo}"><span>${t('btnChangePhoto')}</span>`;
-    });
-  };
-
-  $('#repForm').onsubmit = async e => {
+  $('#reportForm').onsubmit = async e => {
     e.preventDefault();
-    const f = e.currentTarget, errEl = $('#repError'), btn = $('#repSubmit');
-    errEl.textContent = '';
+    const fd = e.currentTarget;
+    const type = fd.type.value;
+    const title = fd.title.value.trim();
+    const category_id = fd.category_id.value;
+    const location_id = fd.location_id.value;
+    const description = fd.description.value.trim();
+    const tags = fd.tags.value.split(',').map(x => x.trim()).filter(Boolean);
+    const reporter_name = fd.reporter_name.value.trim();
+    const reporter_email = fd.reporter_email.value.trim();
+    const storage_location = fd.storage_location ? fd.storage_location.value.trim() : '';
+    const item_condition = fd.item_condition ? fd.item_condition.value.trim() : '';
+    const secret_notes = fd.secret_notes ? fd.secret_notes.value.trim() : '';
+    const errEl = $('#repErr');
+    const btn = $('#submitRepBtn');
 
-    const payload = {
-      type,
-      title: f.title.value.trim(),
-      category_id: f.category_id.value,
-      location_id: f.location_id.value,
-      description: f.description.value.trim(),
-      reporter_name: f.reporter_name.value.trim(),
-      reporter_email: f.reporter_email.value.trim(),
-      image_url: photo
-    };
-
-    if (!payload.title || !payload.category_id || !payload.location_id) {
-      errEl.textContent = 'Nama barang, kategori, dan lokasi wajib diisi.';
+    if (!title || !description || !reporter_name) {
+      errEl.textContent = 'Nama barang, deskripsi, dan nama pelapor wajib diisi.';
       return;
     }
 
-    btn.disabled = true; btn.textContent = 'Menyimpan ke database...';
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
+    errEl.textContent = '';
+
     try {
       const res = await fetch('/api/v1/reports', {
         method: 'POST',
         headers: authHeaders({ 'Content-Type': 'application/json' }),
         credentials: 'include',
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          type,
+          title,
+          category_id,
+          location_id,
+          description,
+          tags,
+          storage_location,
+          item_condition,
+          secret_notes,
+          image_url: imgData,
+          reporter_name,
+          reporter_email
+        })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Gagal menyimpan laporan');
 
-      toast('Laporan berhasil disimpan ke PostgreSQL!');
-      go('#/' + type);
-    } catch (err) {
-      errEl.textContent = err.message || 'Gagal terhubung ke server.';
-    } finally {
-      btn.disabled = false; btn.textContent = t('btnSubmitReport');
-    }
-  };
-}
-
-/* ---------------------------------------------------------
-   HALAMAN KLAIM BARANG
-   --------------------------------------------------------- */
-async function pageClaim(id) {
-  await syncDatabase();
-  const it = reports.find(i => i.id === id);
-  if (!it) return go('#/found');
-  let evidence = '';
-
-  shell(`
-    <h2 style="color:var(--primary); margin-bottom:8px;">${t('btnClaim')}</h2>
-    <div class="item-card" style="cursor:default;margin:20px 0">
-      <div class="photo"><img src="${getItemImage(it)}" alt="${esc(it.title)}"></div>
-      <div class="item-body"><h3>${esc(it.title)}</h3><div class="meta">${I.pin}${esc(it.location)}</div>${typeBadge(it.type)}${statusBadge(it.status)}</div>
-    </div>
-    <form id="claimForm" class="card" style="border-radius:20px;padding:24px" novalidate>
-      ${field('Nama Lengkap', `<input type="text" name="claimant_name" value="${esc(session?.name || '')}" placeholder="Nama lengkap">`)}
-      ${field('NIM / ID Mahasiswa', '<input type="text" name="student_id" placeholder="Contoh: 202400123">')}
-      ${field('Email', `<input type="email" name="email" value="${esc(session?.email || '')}" placeholder="nama@kampus.ac.id">`)}
-      ${field('Bukti Kepemilikan', '<textarea name="proof_description" placeholder="Sebutkan ciri khusus barang yang membuktikan milikmu..."></textarea>')}
-      ${field('Foto Bukti (opsional)', `<label class="upload" for="evIn" style="margin:0"><div id="evPreview" style="display:contents">${I.img}<span>Tambah foto</span></div><input id="evIn" type="file" accept="image/*"></label>`, false)}
-      <p class="err" id="claimError" style="margin-top:12px"></p>
-      <button class="btn btn-primary" id="claimSubmit" style="width:100%;margin-top:16px;">Kirim Pengajuan Klaim</button>
-    </form>
-  `, 'found');
-
-  $('#evIn').onchange = e => {
-    const f = e.target.files[0];
-    if (!f) return;
-    compressImage(f, d => {
-      evidence = d;
-      $('#evPreview').innerHTML = `<img src="${evidence}"><span>Ganti foto</span>`;
-    });
-  };
-
-  $('#claimForm').onsubmit = async e => {
-    e.preventDefault();
-    const f = e.currentTarget, errEl = $('#claimError'), btn = $('#claimSubmit');
-    errEl.textContent = ''; btn.disabled = true;
-
-    try {
-      const res = await fetch('/api/v1/claims', {
-        method: 'POST',
-        headers: authHeaders({ 'Content-Type': 'application/json' }),
-        credentials: 'include',
-        body: JSON.stringify({
-          report_id: it.id,
-          claimant_name: f.claimant_name.value.trim(),
-          student_id: f.student_id.value.trim(),
-          email: f.email.value.trim(),
-          proof_description: f.proof_description.value.trim(),
-          proof_image_url: evidence
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Gagal mengirim klaim');
-      toast('Klaim berhasil tersimpan ke PostgreSQL!');
-      go('#/item/' + it.id);
+      toast('Laporan berhasil dikirim!');
+      if (session) {
+        accountTab = 'all_reports';
+        go('#/account');
+      } else {
+        go(type === 'lost' ? '#/lost' : '#/found');
+      }
     } catch (err) {
       errEl.textContent = err.message;
     } finally {
       btn.disabled = false;
+      btn.textContent = t('btnSubmitReport');
     }
   };
 }
 
 /* ---------------------------------------------------------
-   PORTAL AKUN TERPADU (BASE SAMA UNTUK SEMUA ROLE)
-   Menu Staf & Admin selalu tampil; klik akan memicu modal password
+   DASHBOARD ADMIN (DENGAN VALIDASI SESI KE BACKEND)
    --------------------------------------------------------- */
 async function openAccount() {
-  if (!session) {
-    go('#/login');
-    return;
-  }
   try {
     const res = await fetch('/api/v1/auth/me', {
       headers: authHeaders(),
       credentials: 'include'
     });
-    if (res.ok) {
-      const meData = await res.json();
-      if (meData.user) {
-        session = meData.user;
-        localStorage.setItem(KEY.session, JSON.stringify(session));
-      }
+    if (!res.ok) {
+      clearLocalSession();
+      toast('Sesi berakhir atau tidak valid. Silakan masuk kembali.');
+      go('#/login');
+      return;
     }
-    await syncDatabase();
-    renderAccountPortal();
-  } catch (_) {
-    await syncDatabase();
-    renderAccountPortal();
+    const data = await res.json();
+    if (!data.user) {
+      clearLocalSession();
+      go('#/login');
+      return;
+    }
+    session = data.user;
+    localStorage.setItem(KEY.session, JSON.stringify(session));
+  } catch {
+    clearLocalSession();
+    toast('Gagal memverifikasi sesi ke server.');
+    go('#/login');
+    return;
   }
+
+  await syncDatabase();
+  renderAccountPortal();
 }
 
 function renderAccountPortal() {
-  document.body.classList.add('is-studio-mode');
+  if (!session) {
+    go('#/login');
+    return;
+  }
 
-  const role = session?.role || 'student';
-  const isStaff = role === 'petugas' || role === 'admin';
-  const isAdmin = role === 'admin';
-
-  // Pastikan tab yang aktif tidak menampilkan data sensitif jika belum terverifikasi
-  if (!isStaff && (accountTab === 'all_reports' || accountTab === 'all_claims')) accountTab = 'overview';
-  if (!isAdmin && (accountTab === 'users' || accountTab === 'analytics')) accountTab = 'overview';
-
-  const q = accountSearch.toLowerCase().trim();
-  const userEmail = (session?.email || '').toLowerCase();
-
-  const myReports = reports.filter(r => (r.reporter_email || '').toLowerCase() === userEmail &&
-    (!q || (r.title || '').toLowerCase().includes(q) || (r.location || '').toLowerCase().includes(q)));
-  const myClaims = claims.filter(c => (c.email || '').toLowerCase() === userEmail &&
-    (!q || (c.report_title || '').toLowerCase().includes(q)));
+  const isAdmin = session.role === 'admin';
+  const isPetugas = session.role === 'petugas';
+  const isStaffOrAdmin = isAdmin || isPetugas;
 
   const filteredReports = reports.filter(r => {
-    const matchType =
-      adminTypeFilter === 'all' ? true :
-      adminTypeFilter === 'pending' ? (r.status === 'pending' || r.status === 'under_verification') :
-      r.type === adminTypeFilter;
-    const matchQ = !q || (r.title || '').toLowerCase().includes(q) || (r.category || '').toLowerCase().includes(q) || (r.location || '').toLowerCase().includes(q);
-    return matchType && matchQ;
+    if (adminTypeFilter !== 'all' && r.type !== adminTypeFilter) return false;
+    if (accountSearch && !`${r.title} ${r.location} ${r.category} ${r.reporter_name}`.toLowerCase().includes(accountSearch.toLowerCase())) return false;
+    return true;
   });
 
-  const filteredClaims = claims.filter(c => !q || (c.report_title || '').toLowerCase().includes(q) || (c.claimant_name || '').toLowerCase().includes(q));
-  const filteredUsers = usersList.filter(u => !q || (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q) || (u.role || '').toLowerCase().includes(q));
+  const filteredClaims = claims.filter(c => {
+    if (accountSearch && !`${c.report_title} ${c.claimant_name} ${c.student_id} ${c.proof_description}`.toLowerCase().includes(accountSearch.toLowerCase())) return false;
+    return true;
+  });
 
-  const pendingClaimsCount = claims.filter(c => c.status === 'pending').length;
-  const lostCount = reports.filter(i => i.type === 'lost').length;
-  const foundCount = reports.filter(i => i.type === 'found').length;
-  const activeCount = reports.filter(i => i.status === 'pending' || i.status === 'under_verification').length;
-  const claimedCount = reports.filter(i => i.status === 'claimed' || i.status === 'returned').length;
+  const navButtons = [
+    ['overview', I.grid, 'Ringkasan Dashboard'],
+    ...(isStaffOrAdmin ? [
+      ['all_reports', I.box, 'Kelola & Terima Barang'],
+      ['all_claims', I.shield, 'Verifikasi Klaim'],
+      ['handovers', I.found, 'Riwayat Serah Terima']
+    ] : []),
+    ...(isAdmin ? [['users', I.users, 'Kelola Pengguna']] : [])
+  ];
 
-  const activeClaimList = filteredClaims.length ? filteredClaims : claims;
-  if (adminClaimIdx >= activeClaimList.length) adminClaimIdx = 0;
-  const currentClaim = activeClaimList[adminClaimIdx] || null;
-  const userInitial = (session?.name || session?.username || 'U').trim().charAt(0).toUpperCase();
+  let mainPanel = '';
+  if (accountTab === 'overview') {
+    const pendingReportsCount = reports.filter(r => r.status === 'pending').length;
+    const pendingClaimsCount = claims.filter(c => c.status === 'pending' || c.status === 'need_more_proof').length;
 
-  const catCounts = {};
-  reports.forEach(r => { catCounts[r.category] = (catCounts[r.category] || 0) + 1; });
-  const topCats = Object.entries(catCounts).sort((a, b) => b[1] - a[1]).slice(0, 4);
-  const maxCat = topCats[0]?.[1] || 1;
-
-  const latestPersonalReport = myReports[0] || reports[0] || null;
-  const overviewView = `
-    <div class="tk-grid-3">
-      <div class="tk-card">
-        <h3>${myReports.length ? 'Laporan terbaru saya' : 'Laporan terbaru kampus'}</h3>
-        ${latestPersonalReport ? `
-          <div style="border-radius:12px;overflow:hidden;border:1px solid var(--tk-border);margin-bottom:14px">
-            <img src="${getItemImage(latestPersonalReport)}" alt="${esc(latestPersonalReport.title)}" style="width:100%;height:165px;object-fit:cover;display:block">
-            <div style="padding:11px 13px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <span>${esc(latestPersonalReport.title)}</span>
-              ${typeBadge(latestPersonalReport.type)}
-            </div>
+    mainPanel = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+        <div>
+          <h2 style="margin:0 0 4px">Dashboard Administrator</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            ${roleBadge(session.role)}
+            <span class="hint">${esc(session.name)} (${esc(session.username || session.email)})</span>
           </div>
-          <div class="tk-metric-row"><span>Kategori</span><b>${esc(latestPersonalReport.category)}</b></div>
-          <div class="tk-metric-row"><span>Lokasi</span><b>${esc(latestPersonalReport.location)}</b></div>
-          <div class="tk-metric-row"><span>Dilaporkan</span><b>${fmtDate(latestPersonalReport.created_at)}</b></div>
-          <div class="tk-metric-row"><span>Status</span>${statusBadge(latestPersonalReport.status)}</div>
-          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="tk-btn-primary" data-tk-tab="my_reports">Laporan saya (${myReports.length})</button>
-            <a class="tk-btn-soft" href="#/item/${latestPersonalReport.id}">Detail</a>
-          </div>
-        ` : `
-          <div style="text-align:center;padding:28px 12px">
-            <p class="hint" style="margin-bottom:16px">Belum ada laporan barang yang tercatat.</p>
-            <a class="tk-btn-primary" href="#/report">Buat laporan pertama</a>
-          </div>
-        `}
-      </div>
-
-      <div class="tk-card">
-        <h3>${isStaff ? 'Ringkasan operasional kampus' : 'Ringkasan aktivitas akun'}</h3>
-        <div style="font-size:12.5px;color:var(--tk-muted)">${isStaff ? 'Total laporan masuk di sistem' : 'Total laporan yang kamu buat'}</div>
-        <div class="tk-big-num">${isStaff ? reports.length : myReports.length}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-          <button type="button" class="tk-btn-soft" data-tk-tab="my_reports">Laporan saya (${myReports.length})</button>
-          <button type="button" class="tk-btn-soft" data-tk-tab="my_claims">Klaim saya (${myClaims.length})</button>
         </div>
-
-        <div class="tk-st-sep"></div>
-        <div style="font-weight:700;font-size:14px;margin-bottom:8px">Statistik barang kampus</div>
-        <div class="tk-metric-row"><span>Barang hilang</span><b>${lostCount}</b></div>
-        <div class="tk-metric-row"><span>Barang ditemukan</span><b>${foundCount}</b></div>
-        <div class="tk-metric-row"><span>Aktif / Ditinjau</span><b>${activeCount}</b></div>
-        <div class="tk-metric-row"><span>Sudah diklaim</span><b>${claimedCount}</b></div>
-
-        <div class="tk-st-sep"></div>
-        ${isAdmin ? `
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <span style="font-size:13px;font-weight:700">Total pengguna terdaftar</span>
-            <b>${usersList.length} akun</b>
-          </div>
-          <button type="button" class="tk-btn-primary" data-tk-tab="users" style="margin-top:12px;width:100%">Kelola Pengguna &amp; Role</button>
-        ` : `
-          <button type="button" class="tk-btn-soft" data-elevate-tab="all_reports" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px">
-            <span style="width:15px;height:15px;display:inline-flex">${I.lock}</span>
-            <span>Masuk Mode Petugas / Admin</span>
-          </button>
-        `}
+        <a class="tk-btn-primary" href="#/report">${I.plus} Tambah Laporan</a>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:20px">
-        ${isStaff ? `
-          <div class="tk-card">
-            <h3>
-              <span>Antrean verifikasi klaim</span>
-              ${activeClaimList.length ? `
-                <span style="font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px">
-                  <button type="button" id="prevClaimBtn" style="border:none;background:none;cursor:pointer;font-size:16px;color:inherit">&lsaquo;</button>
-                  ${adminClaimIdx + 1} / ${activeClaimList.length}
-                  <button type="button" id="nextClaimBtn" style="border:none;background:none;cursor:pointer;font-size:16px;color:inherit">&rsaquo;</button>
-                </span>` : ''}
-            </h3>
-            ${currentClaim ? `
-              <div style="font-weight:700;font-size:15px;margin-bottom:4px">${esc(currentClaim.report_title)}</div>
-              <div style="font-size:12.5px;color:var(--tk-muted);margin-bottom:8px">Pengklaim: <b>${esc(currentClaim.claimant_name)}</b> (${esc(currentClaim.email)})</div>
-              <p style="font-size:13.5px;background:var(--tk-bg);padding:10px 12px;border-radius:10px;margin:0 0 12px">${esc(currentClaim.proof_description)}</p>
-              <div style="margin-bottom:12px">${statusBadge(currentClaim.status)}</div>
-              ${currentClaim.status === 'pending' ? `
-                <div style="display:flex;gap:8px">
-                  <button type="button" class="tk-btn-primary" data-clm-status="approved" data-id="${currentClaim.id}">Setujui klaim</button>
-                  <button type="button" class="tk-btn-soft" data-clm-status="rejected" data-id="${currentClaim.id}">Tolak</button>
-                </div>` : `<button type="button" class="tk-btn-soft" data-tk-tab="all_claims">Semua pengajuan klaim</button>`}
-            ` : `<p class="hint">Belum ada pengajuan klaim dari mahasiswa.</p>`}
-          </div>
-        ` : `
-          <div class="tk-card">
-            <h3>Status klaim terbaru saya</h3>
-            ${myClaims.slice(0, 2).map(c => `
-              <div style="padding:10px 0;border-bottom:1px solid var(--tk-border)">
-                <div style="font-weight:700;font-size:14px">${esc(c.report_title)}</div>
-                <div style="font-size:12.5px;color:var(--tk-muted);margin:4px 0 8px">${esc(c.proof_description)}</div>
-                ${statusBadge(c.status)}
-              </div>
-            `).join('') || `<p class="hint">Kamu belum pernah mengajukan klaim barang.</p>`}
-            <div style="margin-top:14px">
-              <a class="tk-btn-soft" href="#/found">Cari barang temuan</a>
-            </div>
-          </div>
-        `}
-
-        <div class="tk-card">
-          <h3>Aktivitas terbaru</h3>
-          ${(isStaff ? reports : myReports).slice(0, 3).map(r => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--tk-border)">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0">
-                <img src="${getItemImage(r)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0">
-                <div style="min-width:0">
-                  <div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.title)}</div>
-                  <div style="font-size:12px;color:var(--tk-muted)">${esc(r.location)} · ${fmtDate(r.created_at)}</div>
-                </div>
-              </div>
-              ${statusBadge(r.status)}
-            </div>`).join('') || '<p class="hint">Belum ada aktivitas tercatat.</p>'}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:24px">
+        <div class="card">
+          <div class="hint">Total Laporan Barang</div>
+          <div style="font-size:28px;font-weight:800;margin-top:4px">${reports.length}</div>
+        </div>
+        <div class="card">
+          <div class="hint">Menunggu Review</div>
+          <div style="font-size:28px;font-weight:800;margin-top:4px;color:#b45309">${pendingReportsCount}</div>
+        </div>
+        <div class="card">
+          <div class="hint">Klaim Perlu Verifikasi</div>
+          <div style="font-size:28px;font-weight:800;margin-top:4px;color:#C8102E">${pendingClaimsCount}</div>
+        </div>
+        <div class="card">
+          <div class="hint">Total Serah Terima</div>
+          <div style="font-size:28px;font-weight:800;margin-top:4px;color:#15803d">${handoversList.length}</div>
         </div>
       </div>
-    </div>
-  `;
+    `;
+  } else if (accountTab === 'all_reports' && isStaffOrAdmin) {
+    mainPanel = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <h2 style="margin:0">Kelola &amp; Penerimaan Barang</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="admTypeSel" style="padding:8px 12px;border-radius:10px">
+            <option value="all" ${adminTypeFilter === 'all' ? 'selected' : ''}>Semua Tipe</option>
+            <option value="found" ${adminTypeFilter === 'found' ? 'selected' : ''}>Barang Temuan</option>
+            <option value="lost" ${adminTypeFilter === 'lost' ? 'selected' : ''}>Barang Hilang</option>
+          </select>
+          <input type="text" id="accSearchInp" value="${esc(accountSearch)}" placeholder="Cari barang / pelapor..." style="padding:8px 12px;border-radius:10px">
+        </div>
+      </div>
 
-  const myReportsView = `
-    <div class="tk-table-wrap">
-      <table class="tk-table">
-        <thead>
-          <tr><th>Barang</th><th>Tipe</th><th>Kategori &amp; Lokasi</th><th>Status</th><th>Tanggal</th><th>Tindakan</th></tr>
-        </thead>
-        <tbody>
-          ${myReports.map(r => `
-            <tr>
-              <td>
-                <div class="tk-item-cell">
-                  <img class="tk-thumb" src="${getItemImage(r)}" alt="${esc(r.title)}">
-                  <div>
-                    <div style="font-weight:700">${esc(r.title)}</div>
-                    <div style="font-size:12px;color:var(--tk-muted);max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.description)}</div>
+      <div class="card" style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead>
+            <tr style="text-align:left;border-bottom:1px solid var(--border)">
+              <th style="padding:10px">Barang &amp; Detail Internal</th>
+              <th style="padding:10px">Tipe</th>
+              <th style="padding:10px">Status</th>
+              <th style="padding:10px">Aksi Administrator</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredReports.map(r => `
+              <tr style="border-bottom:1px solid var(--border);vertical-align:top">
+                <td style="padding:10px">
+                  <a href="#/item/${r.id}" style="font-weight:700">${esc(r.title)}</a>
+                  <div class="hint">${esc(r.category)} &middot; ${esc(r.location)} &middot; Pelapor: ${esc(r.reporter_name)}</div>
+                  ${r.storage_location ? `<div class="tk-secret-box"><b>Rak/Loker:</b> ${esc(r.storage_location)}${r.secret_notes ? `<br><b>Ciri Rahasia:</b> ${esc(r.secret_notes)}` : ''}</div>` : ''}
+                </td>
+                <td style="padding:10px">${typeBadge(r.type)}</td>
+                <td style="padding:10px">
+                  ${statusBadge(r.status)}
+                  ${r.type === 'found' ? `<div style="font-size:11.5px;margin-top:4px;color:${r.received_by_staff ? '#15803d' : '#b45309'}">${r.received_by_staff ? '&#10003; Diterima di Pos' : 'Belum diterima fisik'}</div>` : ''}
+                </td>
+                <td style="padding:10px">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    ${r.type === 'found' && r.status !== 'returned' ? `<button type="button" class="tk-btn-soft" style="padding:6px 10px;font-size:12px" data-recv-id="${r.id}">Terima &amp; Simpan</button>` : ''}
+                    ${isAdmin && r.status === 'pending' ? `<button type="button" class="tk-btn-primary" style="padding:6px 10px;font-size:12px" data-rep-status="under_verification" data-rep-id="${r.id}">Publikasikan</button>` : ''}
+                    ${isAdmin ? `<button type="button" class="tk-btn-soft" style="padding:6px 10px;font-size:12px;color:#C8102E" data-rep-del="${r.id}">Hapus</button>` : ''}
                   </div>
-                </div>
-              </td>
-              <td>${typeBadge(r.type)}</td>
-              <td><div><b>${esc(r.category)}</b></div><div style="font-size:12px;color:var(--tk-muted)">${esc(r.location)}</div></td>
-              <td>${statusBadge(r.status)}</td>
-              <td style="white-space:nowrap">${fmtDate(r.created_at)}</td>
-              <td><a class="tk-btn-soft" href="#/item/${r.id}">Lihat Detail</a></td>
-            </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--tk-muted)">Kamu belum membuat laporan barang.</td></tr>`}
-        </tbody>
-      </table>
-    </div>
-  `;
+                </td>
+              </tr>
+            `).join('') || `<tr><td colspan="4" style="padding:20px;text-align:center" class="hint">Tidak ada data laporan.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (accountTab === 'all_claims' && isStaffOrAdmin) {
+    mainPanel = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <h2 style="margin:0">Verifikasi Klaim &amp; Serah Terima</h2>
+        <input type="text" id="accSearchInp" value="${esc(accountSearch)}" placeholder="Cari barang / NIM / pengklaim..." style="padding:8px 12px;border-radius:10px">
+      </div>
 
-  const myClaimsView = `
-    <div class="tk-table-wrap">
-      <table class="tk-table">
-        <thead>
-          <tr><th>Barang Diklaim</th><th>Bukti Kepemilikan</th><th>Status</th><th>Tanggal</th><th>Tindakan</th></tr>
-        </thead>
-        <tbody>
-          ${myClaims.map(c => `
-            <tr>
-              <td><b>${esc(c.report_title)}</b></td>
-              <td style="max-width:340px">${esc(c.proof_description)}</td>
-              <td>${statusBadge(c.status)}</td>
-              <td style="white-space:nowrap">${fmtDate(c.created_at)}</td>
-              <td><a class="tk-btn-soft" href="#/item/${c.report_id}">Lihat Barang</a></td>
-            </tr>`).join('') || `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--tk-muted)">Kamu belum mengajukan klaim barang.</td></tr>`}
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  const allReportsTableView = `
-    <div class="tk-chip-bar">
-      <button type="button" class="tk-filter-chip ${adminTypeFilter === 'all' ? 'active' : ''}" data-type-chip="all">Semua (${reports.length})</button>
-      <button type="button" class="tk-filter-chip ${adminTypeFilter === 'lost' ? 'active' : ''}" data-type-chip="lost">Barang Hilang (${lostCount})</button>
-      <button type="button" class="tk-filter-chip ${adminTypeFilter === 'found' ? 'active' : ''}" data-type-chip="found">Barang Temuan (${foundCount})</button>
-      <button type="button" class="tk-filter-chip ${adminTypeFilter === 'pending' ? 'active' : ''}" data-type-chip="pending">Aktif / Ditinjau (${activeCount})</button>
-    </div>
-    <div class="tk-table-wrap">
-      <table class="tk-table">
-        <thead>
-          <tr><th>Barang</th><th>Tipe</th><th>Kategori &amp; Lokasi</th><th>Pelapor</th><th>Status</th><th>Tindakan</th></tr>
-        </thead>
-        <tbody>
-          ${filteredReports.map(r => `
-            <tr>
-              <td>
-                <div class="tk-item-cell">
-                  <img class="tk-thumb" src="${getItemImage(r)}" alt="${esc(r.title)}">
-                  <div>
-                    <div style="font-weight:700">${esc(r.title)}</div>
-                    <div style="font-size:12px;color:var(--tk-muted);max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.description)}</div>
+      <div class="card" style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead>
+            <tr style="text-align:left;border-bottom:1px solid var(--border)">
+              <th style="padding:10px">Barang</th>
+              <th style="padding:10px">Pengklaim</th>
+              <th style="padding:10px">Bukti Kepemilikan</th>
+              <th style="padding:10px">Status</th>
+              <th style="padding:10px">Tindakan</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredClaims.map(c => `
+              <tr style="border-bottom:1px solid var(--border);vertical-align:top">
+                <td style="padding:10px;font-weight:700">${esc(c.report_title)}</td>
+                <td style="padding:10px">
+                  <b>${esc(c.claimant_name)}</b><br>
+                  <span class="hint">NIM: ${esc(c.student_id || '-')}</span><br>
+                  <span class="hint">${esc(c.email)}</span>
+                </td>
+                <td style="padding:10px;max-width:280px">${esc(c.proof_description)}</td>
+                <td style="padding:10px">
+                  ${statusBadge(c.status)}
+                  ${c.pickup_code ? `<br><span class="tk-pickup-pill">${esc(c.pickup_code)}</span>` : ''}
+                  ${c.pickup_code_used ? `<div style="font-size:11.5px;color:#15803d;margin-top:4px">&#10003; Sudah Diserahkan</div>` : ''}
+                </td>
+                <td style="padding:10px">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    ${isAdmin && (c.status === 'pending' || c.status === 'need_more_proof') ? `
+                      <button type="button" class="tk-btn-primary" style="padding:6px 10px;font-size:12px" data-clm-act="approved" data-clm-id="${c.id}">Setujui</button>
+                      <button type="button" class="tk-btn-soft" style="padding:6px 10px;font-size:12px" data-clm-act="need_more_proof" data-clm-id="${c.id}">Minta Bukti</button>
+                      <button type="button" class="tk-btn-soft" style="padding:6px 10px;font-size:12px;color:#C8102E" data-clm-act="rejected" data-clm-id="${c.id}">Tolak</button>
+                    ` : ''}
+                    ${c.status === 'approved' && !c.pickup_code_used ? `
+                      <button type="button" class="tk-btn-primary" style="padding:6px 10px;font-size:12px" data-hnd-id="${c.id}">Serah Terima</button>
+                    ` : ''}
                   </div>
-                </div>
-              </td>
-              <td>${typeBadge(r.type)}</td>
-              <td><div><b>${esc(r.category)}</b></div><div style="font-size:12px;color:var(--tk-muted)">${esc(r.location)}</div></td>
-              <td><div style="font-size:13px">${esc(r.reporter_name || 'Pelapor')}</div><div style="font-size:11.5px;color:var(--tk-muted)">${fmtDate(r.created_at)}</div></td>
-              <td>${statusBadge(r.status)}</td>
-              <td>
-                <div style="display:flex;gap:6px;flex-wrap:wrap">
-                  <button type="button" class="tk-btn-soft" data-rep-status="under_verification" data-id="${r.id}">Aktifkan</button>
-                  <button type="button" class="tk-btn-soft" data-rep-status="closed" data-id="${r.id}">Selesai</button>
-                  ${isAdmin ? `<button type="button" class="tk-btn-soft" style="color:#C8102E" data-rep-del="${r.id}">Hapus</button>` : ''}
-                </div>
-              </td>
-            </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--tk-muted)">Tidak ada laporan barang yang cocok.</td></tr>`}
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  const allClaimsTableView = `
-    <div class="tk-table-wrap">
-      <table class="tk-table">
-        <thead>
-          <tr><th>Barang Diklaim</th><th>Pengklaim</th><th>Bukti Kepemilikan</th><th>Status</th><th>Tindakan</th></tr>
-        </thead>
-        <tbody>
-          ${filteredClaims.map(c => `
-            <tr>
-              <td><b>${esc(c.report_title)}</b></td>
-              <td><div>${esc(c.claimant_name)}</div><div style="font-size:12px;color:var(--tk-muted)">${esc(c.email)}</div></td>
-              <td style="max-width:300px">${esc(c.proof_description)}</td>
-              <td>${statusBadge(c.status)}</td>
-              <td>
-                ${c.status === 'pending' ? `
-                  <div style="display:flex;gap:6px">
-                    <button type="button" class="tk-btn-primary" data-clm-status="approved" data-id="${c.id}">Setujui</button>
-                    <button type="button" class="tk-btn-soft" data-clm-status="rejected" data-id="${c.id}">Tolak</button>
-                  </div>` : '<span class="hint">Sudah diproses</span>'}
-              </td>
-            </tr>`).join('') || `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--tk-muted)">Belum ada data klaim.</td></tr>`}
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  const usersTableView = `
-    <div class="tk-table-wrap">
-      <table class="tk-table">
-        <thead>
-          <tr><th>Nama Pengguna</th><th>Email / Username</th><th>Role Saat Ini</th><th>Terdaftar</th><th>Ubah Hak Akses (Role)</th></tr>
-        </thead>
-        <tbody>
-          ${filteredUsers.map(u => `
-            <tr>
-              <td><b>${esc(u.name || '-')}</b></td>
-              <td>
-                <div>${esc(u.email)}</div>
-                ${u.username ? `<div style="font-size:12px;color:var(--tk-muted)">@${esc(u.username)}</div>` : ''}
-              </td>
-              <td>${roleBadge(u.role)}</td>
-              <td style="white-space:nowrap">${fmtDate(u.created_at)}</td>
-              <td>
-                ${u.id === session.id
-                  ? `<span class="hint" style="font-size:12.5px">Akun sedang aktif</span>`
-                  : `<select class="tk-btn-soft" data-role-select="${u.id}" style="padding:6px 10px;cursor:pointer">
-                      <option value="student" ${u.role === 'student' ? 'selected' : ''}>Mahasiswa (student)</option>
-                      <option value="petugas" ${u.role === 'petugas' ? 'selected' : ''}>Petugas (petugas)</option>
-                      <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin (admin)</option>
-                    </select>`
-                }
-              </td>
-            </tr>`).join('') || `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--tk-muted)">Belum ada data pengguna.</td></tr>`}
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  const analyticsView = `
-    <div class="tk-grid-3">
-      <div class="tk-card">
-        <h3>Distribusi kategori laporan</h3>
-        ${topCats.length ? topCats.map(([cName, cnt]) => `
-          <div style="margin-bottom:14px">
-            <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px">
-              <span>${esc(cName)}</span><b>${cnt} laporan</b>
-            </div>
-            <div class="tk-bar-track"><div class="tk-bar-fill" style="width:${Math.round((cnt / maxCat) * 100)}%"></div></div>
-          </div>`).join('') : '<p class="hint">Belum ada data kategori.</p>'}
+                </td>
+              </tr>
+            `).join('') || `<tr><td colspan="5" style="padding:20px;text-align:center" class="hint">Belum ada data klaim.</td></tr>`}
+          </tbody>
+        </table>
       </div>
-      <div class="tk-card">
-        <h3>Rasio penyelesaian</h3>
-        <div class="tk-metric-row"><span>Total laporan masuk</span><b>${reports.length}</b></div>
-        <div class="tk-metric-row"><span>Sedang aktif / dicari</span><b>${activeCount}</b></div>
-        <div class="tk-metric-row"><span>Berhasil diklaim / kembali</span><b>${claimedCount}</b></div>
-        <div class="tk-metric-row"><span>Total pengajuan klaim</span><b>${claims.length}</b></div>
+    `;
+  } else if (accountTab === 'handovers' && isStaffOrAdmin) {
+    mainPanel = `
+      <h2 style="margin:0 0 14px">Riwayat Serah Terima Barang</h2>
+      <div class="card" style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead>
+            <tr style="text-align:left;border-bottom:1px solid var(--border)">
+              <th style="padding:10px">Barang</th>
+              <th style="padding:10px">Penerima &amp; NIM</th>
+              <th style="padding:10px">Lokasi Asal</th>
+              <th style="padding:10px">Petugas / Admin</th>
+              <th style="padding:10px">Tanggal</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${handoversList.map(h => `
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:10px;font-weight:700">${esc(h.item_title)}</td>
+                <td style="padding:10px">${esc(h.recipient_name)} (${esc(h.recipient_nim)})</td>
+                <td style="padding:10px">${esc(h.storage_location || '-')}</td>
+                <td style="padding:10px">${esc(h.staff_name)}</td>
+                <td style="padding:10px">${fmtDate(h.handover_date)}</td>
+              </tr>
+            `).join('') || `<tr><td colspan="5" style="padding:20px;text-align:center" class="hint">Belum ada riwayat serah terima.</td></tr>`}
+          </tbody>
+        </table>
       </div>
-      <div class="tk-card">
-        <h3>Komposisi akun sistem</h3>
-        <div class="tk-metric-row"><span>Mahasiswa (student)</span><b>${usersList.filter(u => u.role === 'student').length}</b></div>
-        <div class="tk-metric-row"><span>Petugas Kampus (petugas)</span><b>${usersList.filter(u => u.role === 'petugas').length}</b></div>
-        <div class="tk-metric-row"><span>Administrator (admin)</span><b>${usersList.filter(u => u.role === 'admin').length}</b></div>
+    `;
+  } else if (accountTab === 'users' && isAdmin) {
+    mainPanel = `
+      <h2 style="margin:0 0 14px">Kelola Pengguna</h2>
+      <div class="card" style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead>
+            <tr style="text-align:left;border-bottom:1px solid var(--border)">
+              <th style="padding:10px">Nama</th>
+              <th style="padding:10px">Username / Email</th>
+              <th style="padding:10px">Role Saat Ini</th>
+              <th style="padding:10px">Ubah Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${usersList.map(u => `
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:10px;font-weight:700">${esc(u.name || '-')}</td>
+                <td style="padding:10px">${esc(u.username || u.email)}</td>
+                <td style="padding:10px">${roleBadge(u.role)}</td>
+                <td style="padding:10px">
+                  <select data-user-role="${u.id}" style="padding:6px 10px;border-radius:8px">
+                    <option value="student" ${u.role === 'student' ? 'selected' : ''}>Mahasiswa</option>
+                    <option value="petugas" ${u.role === 'petugas' ? 'selected' : ''}>Petugas</option>
+                    <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+                  </select>
+                </td>
+              </tr>
+            `).join('') || `<tr><td colspan="4" style="padding:20px;text-align:center" class="hint">Tidak ada data pengguna.</td></tr>`}
+          </tbody>
+        </table>
       </div>
-    </div>
-  `;
+    `;
+  }
 
-  const tabTitles = {
-    overview: 'Ringkasan akun saya',
-    my_reports: 'Laporan barang saya',
-    my_claims: 'Riwayat klaim saya',
-    all_reports: 'Kelola seluruh laporan kampus',
-    all_claims: 'Verifikasi klaim mahasiswa',
-    users: 'Manajemen pengguna & hak akses',
-    analytics: 'Analitik sistem TemuKampus'
-  };
-
-  let activeContent = overviewView;
-  if (accountTab === 'my_reports') activeContent = myReportsView;
-  else if (accountTab === 'my_claims') activeContent = myClaimsView;
-  else if (accountTab === 'all_reports' && isStaff) activeContent = allReportsTableView;
-  else if (accountTab === 'all_claims' && isStaff) activeContent = allClaimsTableView;
-  else if (accountTab === 'users' && isAdmin) activeContent = usersTableView;
-  else if (accountTab === 'analytics' && isAdmin) activeContent = analyticsView;
-
-  const lockIcon = `<span class="tk-lock-badge" title="Perlu verifikasi password">${I.lock}</span>`;
-
-  $('#app').innerHTML = `
-    <div class="tk-studio">
-      <header class="tk-st-header">
-        <div class="tk-st-left">
-          <button type="button" class="tk-st-burger" id="tkSidebarToggle" aria-label="Menu">${I.menu}</button>
-          <a class="tk-wordmark" href="#/account" style="font-size:22px">
-            <span>TemuKampus</span>
-            <span class="tk-studio-pill">${roleLabel(role)}</span>
-          </a>
+  shell(`
+    <div class="tk-portal-grid">
+      <aside class="card" style="padding:12px">
+        <div style="padding:8px 10px 14px;border-bottom:1px solid var(--border);margin-bottom:8px">
+          <div style="font-weight:800;font-size:15px">${esc(session.name)}</div>
+          <div style="margin-top:4px">${roleBadge(session.role)}</div>
         </div>
-
-        <div class="tk-st-search">
-          ${I.search}
-          <input type="text" id="tkSearchInput" placeholder="Cari di portal akun..." value="${esc(accountSearch)}">
-        </div>
-
-        <div class="tk-st-right">
-          ${!isStaff ? `
-            <button type="button" class="tk-elevate-pill" data-elevate-tab="all_reports">
-              ${I.lock} <span>Mode Admin</span>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          ${navButtons.map(([tabKey, icon, label]) => `
+            <button type="button" class="tk-am-item ${accountTab === tabKey ? 'active' : ''}" data-acc-tab="${tabKey}" style="${accountTab === tabKey ? 'background:rgba(200,16,46,.1);color:#C8102E;font-weight:700' : ''}">
+              ${icon} <span>${label}</span>
             </button>
-          ` : prevSession ? `
-            <button type="button" class="tk-st-pill" id="headerRestoreBtn" title="Kembali ke sesi mahasiswa tanpa login ulang">
-              ${I.switchUser} <span>Kembali ke ${esc(prevSession.name)}</span>
-            </button>
-          ` : ''}
-          <a class="tk-st-pill" href="#/report">${I.plus} <span>Laporkan</span></a>
-          <button type="button" class="tk-st-avatar-btn" id="tkAvatarMenuBtn" title="Menu Akun">${esc(userInitial)}</button>
-
-          <div class="tk-account-menu" id="tkAccountMenu">
-            <div class="tk-am-head">
-              <div class="tk-st-avatar-btn" style="width:36px;height:36px;cursor:default">${esc(userInitial)}</div>
-              <div style="min-width:0">
-                <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(session.name)}</div>
-                <div style="font-size:12px;color:var(--tk-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(session.email || session.username)}</div>
-                <div style="margin-top:4px">${roleBadge(role)}</div>
-              </div>
-            </div>
-            <a class="tk-am-item" href="#/">${I.home} <span>Beranda Publik</span></a>
-            ${!isStaff ? `<button type="button" class="tk-am-item" data-elevate-tab="all_reports">${I.lock} <span>Buka Mode Petugas / Admin</span></button>` : ''}
-            ${prevSession ? `<button type="button" class="tk-am-item" id="menuRestoreBtn">${I.switchUser} <span>Kembali ke ${esc(prevSession.name)}</span></button>` : ''}
-            <button type="button" class="tk-am-item" data-theme-toggle>${themeToggleContent()}</button>
-            <button type="button" class="tk-am-item" data-logout style="color:#C8102E">${I.out} <span>Keluar</span></button>
-          </div>
+          `).join('')}
+          <button type="button" class="tk-am-item" data-logout style="color:#C8102E;margin-top:8px">${I.out} <span>${t('navLogout')}</span></button>
         </div>
-      </header>
-
-      <div class="tk-st-body">
-        <aside class="tk-st-sidebar" id="tkSidebar">
-          <div class="tk-st-profile">
-            <div class="tk-st-avatar-lg">${esc(userInitial)}</div>
-            <div style="font-size:14px;font-weight:700">${esc(session.name)}</div>
-            <div style="font-size:12px;color:var(--tk-muted);margin:2px 0 6px">${esc(session.email || session.username)}</div>
-            ${roleBadge(role)}
-          </div>
-
-          <div class="tk-st-section-lbl">Akun Saya</div>
-          <button type="button" class="tk-st-nav ${accountTab === 'overview' ? 'active' : ''}" data-tk-tab="overview">
-            <span class="tk-st-nav-label">${I.grid} <span>Ringkasan</span></span>
-          </button>
-          <button type="button" class="tk-st-nav ${accountTab === 'my_reports' ? 'active' : ''}" data-tk-tab="my_reports">
-            <span class="tk-st-nav-label">${I.list} <span>Laporan Saya</span></span>
-            ${myReports.length ? `<span class="tk-nav-badge" style="background:#e5e7eb;color:#111827">${myReports.length}</span>` : ''}
-          </button>
-          <button type="button" class="tk-st-nav ${accountTab === 'my_claims' ? 'active' : ''}" data-tk-tab="my_claims">
-            <span class="tk-st-nav-label">${I.checkCircle} <span>Klaim Saya</span></span>
-            ${myClaims.length ? `<span class="tk-nav-badge" style="background:#e5e7eb;color:#111827">${myClaims.length}</span>` : ''}
-          </button>
-
-          <div class="tk-st-sep"></div>
-          <div class="tk-st-section-lbl">Operasional Kampus</div>
-          <button type="button" class="tk-st-nav ${accountTab === 'all_reports' ? 'active' : ''}" ${isStaff ? 'data-tk-tab="all_reports"' : 'data-elevate-tab="all_reports"'}>
-            <span class="tk-st-nav-label">${I.shield} <span>Semua Laporan</span></span>
-            ${!isStaff ? lockIcon : ''}
-          </button>
-          <button type="button" class="tk-st-nav ${accountTab === 'all_claims' ? 'active' : ''}" ${isStaff ? 'data-tk-tab="all_claims"' : 'data-elevate-tab="all_claims"'}>
-            <span class="tk-st-nav-label">${I.found} <span>Verifikasi Klaim</span></span>
-            ${isStaff ? (pendingClaimsCount ? `<span class="tk-nav-badge">${pendingClaimsCount}</span>` : '') : lockIcon}
-          </button>
-
-          <div class="tk-st-sep"></div>
-          <div class="tk-st-section-lbl">Khusus Administrator</div>
-          <button type="button" class="tk-st-nav ${accountTab === 'users' ? 'active' : ''}" ${isAdmin ? 'data-tk-tab="users"' : 'data-elevate-admin="users"'}>
-            <span class="tk-st-nav-label">${I.users} <span>Kelola Pengguna</span></span>
-            ${!isAdmin ? lockIcon : ''}
-          </button>
-          <button type="button" class="tk-st-nav ${accountTab === 'analytics' ? 'active' : ''}" ${isAdmin ? 'data-tk-tab="analytics"' : 'data-elevate-admin="analytics"'}>
-            <span class="tk-st-nav-label">${I.chart} <span>Analitik Kampus</span></span>
-            ${!isAdmin ? lockIcon : ''}
-          </button>
-
-          <div class="tk-st-sep"></div>
-          <a class="tk-st-nav" href="#/"><span class="tk-st-nav-label">${I.home} <span>Beranda Publik</span></span></a>
-          ${prevSession ? `<button type="button" class="tk-st-nav" id="sidebarRestoreBtn"><span class="tk-st-nav-label">${I.switchUser} <span>Kembali ke Mahasiswa</span></span></button>` : ''}
-          <button type="button" class="tk-st-nav" data-logout style="color:#C8102E"><span class="tk-st-nav-label">${I.out} <span>Keluar</span></span></button>
-        </aside>
-
-        <main class="tk-st-main">
-          <div class="tk-st-head">
-            <h1>${tabTitles[accountTab] || 'Portal Akun'}</h1>
-            <a class="tk-btn-primary" href="#/report">+ Buat laporan baru</a>
-          </div>
-          ${activeContent}
-        </main>
-      </div>
+      </aside>
+      <section style="min-width:0">${mainPanel}</section>
     </div>
-  `;
+  `, 'account');
 
-  $('#tkSidebarToggle').onclick = () => $('#tkSidebar').classList.toggle('open');
-  $('#tkAvatarMenuBtn').onclick = e => { e.stopPropagation(); $('#tkAccountMenu').classList.toggle('open'); };
-  document.onclick = () => $('#tkAccountMenu')?.classList.remove('open');
-
-  document.querySelectorAll('[data-theme-toggle]').forEach(btn => btn.onclick = toggleTheme);
-  document.querySelectorAll('[data-logout]').forEach(btn => btn.onclick = logout);
-  document.querySelectorAll('[data-tk-tab]').forEach(btn => { btn.onclick = () => { accountTab = btn.dataset.tkTab; renderAccountPortal(); }; });
-  document.querySelectorAll('[data-type-chip]').forEach(btn => { btn.onclick = () => { adminTypeFilter = btn.dataset.typeChip; renderAccountPortal(); }; });
-
-  // Tombol pembuka modal verifikasi password di tempat
-  document.querySelectorAll('[data-elevate-tab]').forEach(btn => {
-    btn.onclick = () => openStaffElevationModal(btn.dataset.elevateTab, false);
-  });
-  document.querySelectorAll('[data-elevate-admin]').forEach(btn => {
-    btn.onclick = () => openStaffElevationModal(btn.dataset.elevateAdmin, true);
+  document.querySelectorAll('[data-acc-tab]').forEach(btn => {
+    btn.onclick = () => {
+      accountTab = btn.dataset.accTab;
+      renderAccountPortal();
+    };
   });
 
-  // Tombol kembali ke sesi mahasiswa dalam 1 klik
-  ['#headerRestoreBtn', '#menuRestoreBtn', '#sidebarRestoreBtn'].forEach(sel => {
-    const el = $(sel);
-    if (el) el.onclick = restorePreviousAccount;
+  const admTypeSel = $('#admTypeSel');
+  if (admTypeSel) admTypeSel.onchange = e => { adminTypeFilter = e.target.value; renderAccountPortal(); };
+
+  const accSearchInp = $('#accSearchInp');
+  if (accSearchInp) {
+    accSearchInp.oninput = e => {
+      accountSearch = e.target.value;
+      renderAccountPortal();
+      const restored = $('#accSearchInp');
+      if (restored) { restored.focus(); restored.setSelectionRange(accountSearch.length, accountSearch.length); }
+    };
+  }
+
+  document.querySelectorAll('[data-recv-id]').forEach(btn => {
+    btn.onclick = () => {
+      const rep = reports.find(x => x.id === btn.dataset.recvId);
+      if (rep) openStaffReceiveModal(rep);
+    };
   });
 
-  $('#tkSearchInput').oninput = e => {
-    accountSearch = e.target.value;
-    renderAccountPortal();
-    const inp = $('#tkSearchInput');
-    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
-  };
-
-  const prevBtn = $('#prevClaimBtn');
-  if (prevBtn) prevBtn.onclick = () => { adminClaimIdx = (adminClaimIdx - 1 + activeClaimList.length) % activeClaimList.length; renderAccountPortal(); };
-  const nextBtn = $('#nextClaimBtn');
-  if (nextBtn) nextBtn.onclick = () => { adminClaimIdx = (adminClaimIdx + 1) % activeClaimList.length; renderAccountPortal(); };
-
-  document.querySelectorAll('[data-rep-status]').forEach(b => b.onclick = async () => {
-    const res = await fetch(`/api/v1/admin/reports/${b.dataset.id}`, {
-      method: 'PATCH', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'include',
-      body: JSON.stringify({ status: b.dataset.repStatus })
-    });
-    if (res.ok) { toast('Status laporan diperbarui'); await syncDatabase(); renderAccountPortal(); }
-  });
-
-  document.querySelectorAll('[data-rep-del]').forEach(b => b.onclick = async () => {
-    const res = await fetch(`/api/v1/admin/reports/${b.dataset.repDel}`, {
-      method: 'PATCH', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'include',
-      body: JSON.stringify({ action: 'delete' })
-    });
-    if (res.ok) { toast('Laporan dihapus dari database'); await syncDatabase(); renderAccountPortal(); }
-  });
-
-  document.querySelectorAll('[data-clm-status]').forEach(b => b.onclick = async () => {
-    const res = await fetch(`/api/v1/admin/claims/${b.dataset.id}`, {
-      method: 'PATCH', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'include',
-      body: JSON.stringify({ status: b.dataset.clmStatus })
-    });
-    if (res.ok) { toast('Status klaim diperbarui'); await syncDatabase(); renderAccountPortal(); }
-  });
-
-  document.querySelectorAll('[data-role-select]').forEach(sel => sel.onchange = async () => {
-    const userId = sel.dataset.roleSelect;
-    const newRole = sel.value;
-    const res = await fetch(`/api/v1/admin/users/${userId}/role`, {
-      method: 'PATCH', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'include',
-      body: JSON.stringify({ role: newRole })
-    });
-    if (res.ok) {
-      toast(`Hak akses diperbarui menjadi ${roleLabel(newRole)}`);
+  document.querySelectorAll('[data-rep-status]').forEach(btn => {
+    btn.onclick = async () => {
+      const id = btn.dataset.repId;
+      const status = btn.dataset.repStatus;
+      const res = await fetch(`/api/v1/admin/reports/${id}`, {
+        method: 'PATCH',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        credentials: 'include',
+        body: JSON.stringify({ status })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { toast(data.error || 'Gagal memperbarui status'); return; }
+      toast('Status laporan berhasil diperbarui');
       await syncDatabase();
       renderAccountPortal();
-    } else {
-      toast('Gagal mengubah hak akses');
-    }
+    };
+  });
+
+  document.querySelectorAll('[data-rep-del]').forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm('Hapus laporan ini secara permanen?')) return;
+      const id = btn.dataset.repDel;
+      const res = await fetch(`/api/v1/admin/reports/${id}`, {
+        method: 'PATCH',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        credentials: 'include',
+        body: JSON.stringify({ action: 'delete' })
+      });
+      if (res.ok) {
+        toast('Laporan dihapus');
+        await syncDatabase();
+        renderAccountPortal();
+      }
+    };
+  });
+
+  document.querySelectorAll('[data-clm-act]').forEach(btn => {
+    btn.onclick = async () => {
+      const id = btn.dataset.clmId;
+      const status = btn.dataset.clmAct;
+      const admin_notes = prompt('Catatan verifikasi untuk pengklaim (opsional):') || '';
+      const res = await fetch(`/api/v1/admin/claims/${id}`, {
+        method: 'PATCH',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        credentials: 'include',
+        body: JSON.stringify({ status, admin_notes })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { toast(data.error || 'Gagal memperbarui klaim'); return; }
+      toast(data.pickup_code ? `Klaim disetujui! Kode Ambil: ${data.pickup_code}` : 'Status klaim diperbarui');
+      await syncDatabase();
+      renderAccountPortal();
+    };
+  });
+
+  document.querySelectorAll('[data-hnd-id]').forEach(btn => {
+    btn.onclick = () => {
+      const clm = claims.find(x => x.id === btn.dataset.hndId);
+      if (clm) openHandoverModal(clm);
+    };
+  });
+
+  document.querySelectorAll('[data-user-role]').forEach(sel => {
+    sel.onchange = async () => {
+      const userId = sel.dataset.userRole;
+      const role = sel.value;
+      const res = await fetch(`/api/v1/admin/users/${userId}/role`, {
+        method: 'PATCH',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        credentials: 'include',
+        body: JSON.stringify({ role })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { toast(data.error || 'Gagal mengubah role'); return; }
+      toast('Role pengguna berhasil diperbarui');
+      await syncDatabase();
+      renderAccountPortal();
+    };
   });
 }
 
 /* ---------------------------------------------------------
-   ROUTER
+   ROUTER HASH SPA
    --------------------------------------------------------- */
 function route() {
-  const h = location.hash || '#/';
-  const [, path, arg] = h.match(/^#\/([^/]*)\/?(.*)$/) || [];
-  switch (path) {
-    case '': return pageHome();
-    case 'login': return pageLogin();
-    case 'register': return pageRegister();
-    case 'lost': return pageList('lost');
-    case 'found': return pageList('found');
-    case 'item': return pageItem(arg);
-    case 'report': return pageReport();
-    case 'claim': return pageClaim(arg);
-    case 'account':
-    case 'dashboard':
-    case 'admin': return openAccount();
-    default: return pageHome();
-  }
+  const h = (location.hash || '#/').replace(/^#/, '');
+  if (h === '/' || h === '') return pageHome();
+  if (h === '/lost') return pageList('lost');
+  if (h === '/found') return pageList('found');
+  if (h === '/report') return pageReport();
+  if (h === '/login' || h === '/register') return pageLogin();
+  if (h === '/account') return openAccount();
+  if (h.startsWith('/item/')) return pageDetail(h.slice(6));
+  return pageHome();
 }
 
 window.addEventListener('hashchange', route);
