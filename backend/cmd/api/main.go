@@ -294,6 +294,26 @@ func (s *server) resolvePublicUserID(ctx context.Context, name, email string) (s
 	return fallbackID, err
 }
 
+// auditDetails membentuk detail log terstruktur (JSON) agar frontend dapat menyusun kalimat
+// sesuai bahasa pengguna. Pasangan key/value dilewatkan berurutan: auditDetails("item", "Dompet", "status", "approved").
+func auditDetails(kv ...string) string {
+	m := map[string]string{}
+	for i := 0; i+1 < len(kv); i += 2 {
+		if strings.TrimSpace(kv[i+1]) != "" {
+			m[kv[i]] = strings.TrimSpace(kv[i+1])
+		}
+	}
+	b, _ := json.Marshal(m)
+	return string(b)
+}
+
+// reportTitle mengambil judul laporan untuk dicantumkan di log (kosong bila tidak ditemukan).
+func (s *server) reportTitle(ctx context.Context, reportID string) string {
+	var title string
+	_ = s.db.QueryRowContext(ctx, `SELECT title FROM reports WHERE id = $1::uuid`, reportID).Scan(&title)
+	return title
+}
+
 func (s *server) logAudit(ctx context.Context, actor *authUser, action, targetType, targetID, details string) {
 	var actorID any = nil
 	actorRole := "public"
@@ -440,6 +460,9 @@ func (s *server) login(w http.ResponseWriter, r *http.Request) {
 		MaxAge:   12 * 3600,
 	})
 
+	s.logAudit(r.Context(), &authUser{ID: id, Email: email, Username: usernameVal, Name: name, Role: role},
+		"login", "user", id, auditDetails("name", name))
+
 	writeJSON(w, 200, map[string]any{
 		"token": token,
 		"user": map[string]string{
@@ -585,6 +608,10 @@ func (s *server) listReports(w http.ResponseWriter, r *http.Request) {
 			if !isStaff && rType == "found" && status == "pending" {
 				continue
 			}
+			// Barang yang sudah dikembalikan tidak tampil di daftar publik / non-staff.
+			if !isStaff && status == "returned" {
+				continue
+			}
 
 			tagsList := []string{}
 			if tagsCSV != "" {
@@ -716,7 +743,7 @@ func (s *server) createReport(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	s.logAudit(r.Context(), u, "create_report", "report", id, "Membuat laporan "+req.Type+": "+req.Title)
+	s.logAudit(r.Context(), u, "create_report", "report", id, auditDetails("item", req.Title, "type", req.Type))
 	writeJSON(w, 201, map[string]any{
 		"id":         id,
 		"status":     initialStatus,
@@ -761,7 +788,7 @@ func (s *server) staffReceiveItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s.logAudit(r.Context(), u, "staff_receive_item", "report", id, "Barang diterima & disimpan di: "+req.StorageLocation)
+	s.logAudit(r.Context(), u, "staff_receive_item", "report", id, auditDetails("item", s.reportTitle(r.Context(), id), "storage", req.StorageLocation, "condition", req.ItemCondition))
 	writeJSON(w, 200, map[string]string{"message": "Penerimaan & lokasi penyimpanan barang berhasil dicatat"})
 }
 
@@ -779,12 +806,13 @@ func (s *server) adminUpdateReport(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if req.Action == "delete" {
+		deletedTitle := s.reportTitle(r.Context(), id)
 		_, err := s.db.ExecContext(r.Context(), `DELETE FROM reports WHERE id = $1::uuid`, id)
 		if err != nil {
 			writeJSON(w, 500, map[string]string{"error": "Gagal menghapus laporan"})
 			return
 		}
-		s.logAudit(r.Context(), u, "delete_report", "report", id, "Menghapus laporan")
+		s.logAudit(r.Context(), u, "delete_report", "report", id, auditDetails("item", deletedTitle))
 		writeJSON(w, 200, map[string]string{"message": "Laporan dihapus"})
 		return
 	}
@@ -820,7 +848,7 @@ func (s *server) adminUpdateReport(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 500, map[string]string{"error": "Gagal memperbarui status laporan"})
 		return
 	}
-	s.logAudit(r.Context(), u, "update_report_status", "report", id, "Status diubah ke "+req.Status)
+	s.logAudit(r.Context(), u, "update_report_status", "report", id, auditDetails("item", s.reportTitle(r.Context(), id), "status", req.Status))
 	writeJSON(w, 200, map[string]string{"message": "Status laporan diperbarui"})
 }
 
@@ -950,7 +978,7 @@ func (s *server) createClaim(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s.logAudit(r.Context(), u, "create_claim", "claim", id, "Mengajukan klaim untuk report "+req.ReportID)
+	s.logAudit(r.Context(), u, "create_claim", "claim", id, auditDetails("item", s.reportTitle(r.Context(), req.ReportID), "claimant", req.ClaimantName, "nim", req.StudentID))
 	writeJSON(w, 201, map[string]string{"id": id, "message": "Klaim berhasil dikirim untuk verifikasi Admin"})
 }
 
@@ -1036,7 +1064,7 @@ func (s *server) adminUpdateClaim(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s.logAudit(r.Context(), u, "update_claim_status", "claim", id, "Status klaim diubah menjadi "+req.Status)
+	s.logAudit(r.Context(), u, "update_claim_status", "claim", id, auditDetails("item", s.reportTitle(r.Context(), reportID), "status", req.Status, "note", req.AdminNotes))
 	writeJSON(w, 200, map[string]any{
 		"message":     "Status klaim berhasil diperbarui",
 		"pickup_code": pickupCode,
@@ -1136,7 +1164,7 @@ func (s *server) createHandover(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s.logAudit(r.Context(), u, "complete_handover", "handover", handoverID, "Serah terima barang kepada "+recipientName+" (NIM: "+req.RecipientNIM+")")
+	s.logAudit(r.Context(), u, "complete_handover", "handover", handoverID, auditDetails("item", s.reportTitle(r.Context(), reportID), "recipient", recipientName, "nim", req.RecipientNIM, "storage", storageLoc, "note", req.Notes))
 	writeJSON(w, 201, map[string]string{
 		"id":      handoverID,
 		"message": "Serah terima selesai. Status barang diperbarui menjadi Returned.",
@@ -1152,8 +1180,11 @@ func (s *server) listHandovers(w http.ResponseWriter, r *http.Request) {
 	rows, err := s.db.QueryContext(r.Context(), `
 		SELECT h.id::text, h.claim_id::text, r.title,
 		       COALESCE(h.recipient_name, ''), COALESCE(h.recipient_nim, ''),
-		       COALESCE(h.storage_location, ''), COALESCE(st.full_name, 'Admin'),
-		       h.handover_date, COALESCE(h.notes, '')
+		       COALESCE(h.storage_location, ''),
+		       COALESCE(NULLIF(st.full_name, ''), st.username, 'Admin'),
+		       COALESCE(st.username, ''), COALESCE(st.role, ''),
+		       h.handover_date, COALESCE(h.notes, ''),
+		       COALESCE(h.ktm_verified, FALSE), COALESCE(h.pickup_code, '')
 		FROM handovers h
 		JOIN claims cl ON cl.id = h.claim_id
 		JOIN reports r ON r.id = cl.report_id
@@ -1168,23 +1199,39 @@ func (s *server) listHandovers(w http.ResponseWriter, r *http.Request) {
 
 	list := []map[string]any{}
 	for rows.Next() {
-		var id, claimID, itemTitle, recName, recNIM, storageLoc, staffName, notes string
+		var id, claimID, itemTitle, recName, recNIM, storageLoc, staffName, staffUsername, staffRole, notes, pickupCode string
+		var ktmVerified bool
 		var handoverDate time.Time
-		if err := rows.Scan(&id, &claimID, &itemTitle, &recName, &recNIM, &storageLoc, &staffName, &handoverDate, &notes); err == nil {
+		if err := rows.Scan(&id, &claimID, &itemTitle, &recName, &recNIM, &storageLoc, &staffName, &staffUsername, &staffRole, &handoverDate, &notes, &ktmVerified, &pickupCode); err == nil {
+			if staffRole == "campus_staff" {
+				staffRole = "petugas"
+			}
 			list = append(list, map[string]any{
-				"id":               id,
-				"claim_id":         claimID,
-				"item_title":       itemTitle,
-				"recipient_name":   recName,
-				"recipient_nim":    recNIM,
-				"storage_location": storageLoc,
-				"staff_name":       staffName,
-				"handover_date":    handoverDate.Format(time.RFC3339),
-				"notes":            notes,
+				"id":                 id,
+				"claim_id":           claimID,
+				"item_title":         itemTitle,
+				"recipient_name":     recName,
+				"recipient_nim":      recNIM,
+				"storage_location":   storageLoc,
+				"staff_name":         staffName,
+				"staff_username":     staffUsername,
+				"staff_role":         staffRole,
+				"handover_date":      handoverDate.Format(time.RFC3339),
+				"notes":              notes,
+				"ktm_verified":       ktmVerified,
+				"pickup_code_masked": maskPickupCode(pickupCode),
 			})
 		}
 	}
 	writeJSON(w, 200, list)
+}
+
+// maskPickupCode menyembunyikan sebagian kode pengambilan pada log (TK-A1B2C3 -> TK-A1••••).
+func maskPickupCode(code string) string {
+	if len(code) <= 5 {
+		return code
+	}
+	return code[:5] + strings.Repeat("•", len(code)-5)
 }
 
 func (s *server) adminListUsers(w http.ResponseWriter, r *http.Request) {
@@ -1246,21 +1293,26 @@ func (s *server) adminUpdateUserRole(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 500, map[string]string{"error": "Gagal memperbarui role pengguna"})
 		return
 	}
-	s.logAudit(r.Context(), u, "update_user_role", "user", targetID, "Role diubah menjadi "+req.Role)
+	s.logAudit(r.Context(), u, "update_user_role", "user", targetID, auditDetails("role", req.Role))
 	writeJSON(w, 200, map[string]string{"message": "Hak akses berhasil diperbarui"})
 }
 
 func (s *server) adminListAuditLogs(w http.ResponseWriter, r *http.Request) {
-	u := s.requireRole(w, r, "admin")
+	u := s.requireRole(w, r, "admin", "petugas")
 	if u == nil {
 		return
 	}
 
+	// Log aktivitas: siapa (nama + username + role), melakukan apa, ke objek mana, kapan (timestamp penuh).
 	rows, err := s.db.QueryContext(r.Context(), `
-		SELECT al.id::text, COALESCE(u.full_name, 'Sistem'), al.actor_role, al.action, al.target_type, al.target_id, al.details, al.created_at
+		SELECT al.id::text,
+		       COALESCE(NULLIF(u.full_name, ''), u.username, 'Sistem'),
+		       COALESCE(u.username, ''),
+		       al.actor_role, al.action, al.target_type, al.target_id, al.details, al.created_at
 		FROM audit_logs al
 		LEFT JOIN users u ON u.id = al.actor_id
-		ORDER BY al.created_at DESC LIMIT 100
+		WHERE al.actor_role IN ('admin', 'petugas', 'campus_staff')
+		ORDER BY al.created_at DESC LIMIT 300
 	`)
 	if err != nil {
 		writeJSON(w, 500, map[string]string{"error": "Gagal memuat audit log"})
@@ -1270,18 +1322,22 @@ func (s *server) adminListAuditLogs(w http.ResponseWriter, r *http.Request) {
 
 	list := []map[string]any{}
 	for rows.Next() {
-		var id, actorName, actorRole, action, targetType, targetID, details string
+		var id, actorName, actorUsername, actorRole, action, targetType, targetID, details string
 		var createdAt time.Time
-		if err := rows.Scan(&id, &actorName, &actorRole, &action, &targetType, &targetID, &details, &createdAt); err == nil {
+		if err := rows.Scan(&id, &actorName, &actorUsername, &actorRole, &action, &targetType, &targetID, &details, &createdAt); err == nil {
+			if actorRole == "campus_staff" {
+				actorRole = "petugas"
+			}
 			list = append(list, map[string]any{
-				"id":          id,
-				"actor_name":  actorName,
-				"actor_role":  actorRole,
-				"action":      action,
-				"target_type": targetType,
-				"target_id":   targetID,
-				"details":     details,
-				"created_at":  createdAt.Format(time.RFC3339),
+				"id":             id,
+				"actor_name":     actorName,
+				"actor_username": actorUsername,
+				"actor_role":     actorRole,
+				"action":         action,
+				"target_type":    targetType,
+				"target_id":      targetID,
+				"details":        details,
+				"created_at":     createdAt.Format(time.RFC3339),
 			})
 		}
 	}
